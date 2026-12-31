@@ -4,7 +4,7 @@
 One command tells you, even if the bad version is already gone.
 
 ```bash
-npx github:viehgroup/amihacked
+npx --allow-git=root github:viehgroup/amihacked
 ```
 
 <p align="center">
@@ -32,11 +32,13 @@ It only reads. Nothing about your computer is sent anywhere.
 You need Python 3.9 or newer, on Mac, Linux or Windows. Pick one:
 
 ```bash
-npx github:viehgroup/amihacked
+npx --allow-git=root github:viehgroup/amihacked
 uvx --from git+https://github.com/viehgroup/amihacked amihacked
 pipx run --spec git+https://github.com/viehgroup/amihacked amihacked
-git clone https://github.com/viehgroup/amihacked && cd amihacked && python3 -m amihacked
+git clone https://github.com/viehgroup/amihacked && cd amihacked && python3 -m amihacked   # Windows: python
 ```
+
+`--allow-git=root` lets npm run a package straight from GitHub. Since version 12, npm refuses that without it.
 
 Add one of these at the end to ask something else:
 
@@ -120,9 +122,9 @@ Is one missing? [Add it with one small file](CONTRIBUTING.md).
 
 ## How it was tested
 
-- **Real package managers.** npm, pnpm, yarn, bun, pip, uv and cargo installed a harmless old version, then updated it,
-  and the project was deleted. amihacked still found the old version every time. [`tests/live.py`](tests/live.py) runs
-  this on every change.
+- **Real package managers, on Windows, Mac and Linux.** npm, pnpm, yarn, bun, pip, uv and cargo installed a harmless old
+  version, then updated it, and the project was deleted. amihacked still found the old version every time.
+  [`tests/live.py`](tests/live.py) runs this on every change.
 - **False alarms.** The lockfiles of 20 big open-source projects (VS Code, Next.js, Kubernetes, Kibana and others, 33,064
   packages) and 3,634 installed popular packages: 0 false alarms.
 - **Real history.** In the git history of 7 open-source projects, about 60,000 package versions, it found one that had
@@ -144,6 +146,7 @@ Is one missing? [Add it with one small file](CONTRIBUTING.md).
 - Find an attack that nobody has reported. The big public list can also be slow: one attack in December was added 13 days
   late, with one of its two bad versions missing. That's why the attacks above have their own files here.
 - See what a deleted cache would have shown. If you never use git and you cleared your caches, the past is gone.
+  Uninstalling a Ruby gem also deletes its download.
 - Look inside Docker images, other people's accounts on the computer, or your build servers. Run it there too, or use the
   GitHub Action below.
 - Prove that a computer is clean. If it was hit and it matters, reinstall it.
