@@ -364,6 +364,15 @@ class StoredLogins(Case):
             self.assertNotIn("SECRET", text)
             self.assertIn("AWS", text)
 
+    def test_one_and_many(self):
+        self.c.write(".ssh/id_ed25519")
+        self.check()
+        self.assertIn("One kind of login is stored here.", self.words())
+        self.assertIn("could read one kind of login.", report.logins_screen(self.c.pc, logins.stored(self.c.pc)))
+        self.c.write(".aws/credentials")
+        self.check()
+        self.assertIn("2 kinds of login are stored here.", self.words())
+
     def test_website_attack_does_not_ask_for_new_logins(self):
         self.c.write(".aws/credentials", "x")
         self.c.installed_npm("code/shop", {"chalk": "5.6.1"})
