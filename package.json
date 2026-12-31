@@ -1,0 +1,13 @@
+{
+  "name": "amihacked",
+  "version": "0.1.0",
+  "description": "Was this computer hit by a known package, extension or AI skill attack? Looks back in time, and tells you what to do.",
+  "keywords": ["security", "supply-chain", "malware", "npm", "pypi", "incident-response", "shai-hulud", "ai-agents"],
+  "homepage": "https://github.com/viehgroup/amihacked",
+  "repository": { "type": "git", "url": "git+https://github.com/viehgroup/amihacked.git" },
+  "license": "MIT",
+  "author": "VIEH Security Team",
+  "bin": { "amihacked": "bin/amihacked.js" },
+  "files": ["bin/", "amihacked/*.py", "amihacked/data/"],
+  "engines": { "node": ">=16" }
+}

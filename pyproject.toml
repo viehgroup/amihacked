@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amihacked"
+description = "Was this computer hit by a known package, extension or AI skill attack? Looks back in time, and tells you what to do."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "VIEH Security Team" }]
+keywords = ["security", "supply-chain", "malware", "npm", "pypi", "incident-response", "shai-hulud", "ai-agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/viehgroup/amihacked"
+Issues = "https://github.com/viehgroup/amihacked/issues"
+
+[project.scripts]
+amihacked = "amihacked.cli:main"
+
+[tool.setuptools]
+packages = ["amihacked"]
+
+[tool.setuptools.package-data]
+amihacked = ["data/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "amihacked.__version__" }

@@ -1,0 +1,51 @@
+name: amihacked
+description: Check a repo and the history of its lockfiles for packages from known attacks.
+author: VIEH Security Team
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  folder:
+    description: The folder to check.
+    default: "."
+  fail:
+    description: "When to fail the job: 'found' (default) or 'never'."
+    default: found
+
+outputs:
+  answer:
+    description: "yes, maybe or no"
+    value: ${{ steps.check.outputs.answer }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        FOLDER: ${{ inputs.folder }}
+        FAIL: ${{ inputs.fail }}
+        HERE: ${{ github.action_path }}
+      run: |
+        report="$RUNNER_TEMP/amihacked.txt"
+        start='import sys; sys.path.insert(0, sys.argv.pop(1)); from amihacked.cli import main; sys.exit(main(sys.argv[1:]))'
+        code=0
+        python3 -I -S -c "$start" "$HERE" "$FOLDER" > "$report" || code=$?
+        # Names in the report come from the repo, so don't let one of them act as a command here.
+        stop="stop-$RANDOM$RANDOM$RANDOM"
+        echo "::stop-commands::$stop"
+        cat "$report"
+        echo "::$stop::"
+        { echo '```text'; tr '`' "'" < "$report"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        case "$code" in
+          0) echo "answer=no" >> "$GITHUB_OUTPUT" ;;
+          1) if grep -q '^   YES ' "$report"; then echo "answer=yes" >> "$GITHUB_OUTPUT"; else echo "answer=maybe" >> "$GITHUB_OUTPUT"; fi ;;
+          2) echo "answer=no" >> "$GITHUB_OUTPUT"
+             echo "::warning title=amihacked::Nothing was found, but part of the check did not finish. See the report." ;;
+          *) echo "::error title=amihacked::The check itself failed."; exit "$code" ;;
+        esac
+        if [ "$code" = 1 ] && [ "$FAIL" != never ]; then
+          echo "::error title=amihacked::This repo asks, or asked, for a package from a known attack. See the report."
+          exit 1
+        fi
