@@ -39,6 +39,7 @@ git clone https://github.com/viehgroup/amihacked && cd amihacked && python3 -m a
 ```
 
 `--allow-git=root` lets npm run a package straight from GitHub. Since version 12, npm refuses that without it.
+The npm package called `am-i-hacked` is a different tool, made by someone else.
 
 Add one of these at the end to ask something else:
 
@@ -157,7 +158,7 @@ We leave out about 140,000 packages that were only spam to earn tokens, because 
 ## In GitHub Actions
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
   with:
     fetch-depth: 0   # so the history can be checked too
 - uses: viehgroup/amihacked@main
