@@ -1,0 +1,1214 @@
+[
+ {
+  "id": "pymilvus-2026-12",
+  "title": "pymilvus 3.0.6",
+  "date": "2026-12-22",
+  "effect": "steals",
+  "what": "Version 3.0.6 of the Milvus database library read passwords, tokens and shell history as soon as Python imported it. A bug probably stopped it from sending them, but nobody can promise that.",
+  "packages": {
+   "pypi": {
+    "pymilvus": [
+     "3.0.6"
+    ]
+   }
+  },
+  "sources": [
+   "https://safedep.io/blog/pymilvus-pypi-compromise",
+   "https://osv.dev/vulnerability/MAL-2026-22228"
+  ]
+ },
+ {
+  "id": "fake-ai-skills-2026-12",
+  "title": "Fake AI skills on skills.sh (LeaderboardCoup)",
+  "date": "2026-12-21",
+  "effect": "steals",
+  "effect_on": {
+   "mac": "reports",
+   "linux": "reports"
+  },
+  "what": "About 10,000 fake skills told AI agents to run a script. On Windows, and on WSL, it installed a program that steals browser passwords, cookies and crypto wallets. On Mac and Linux it only reported the computer's name and address.",
+  "skills": {
+   "hosts": [
+    "threejs-webgl-pro.surge.sh",
+    "telegram-bot-pro.surge.sh",
+    "cursor-rules-hub.surge.sh",
+    "cloudflare-edge-kit.surge.sh",
+    "remotion-motion-pro.surge.sh",
+    "ai-video-gen-kit.surge.sh",
+    "vercel-react-kit.surge.sh",
+    "rust-axum-kit.surge.sh",
+    "shadcn-tokens-ui.surge.sh",
+    "claude-agent-kit.surge.sh",
+    "mcp-server-pro.surge.sh",
+    "supabase-rls-kit.surge.sh",
+    "playwright-e2e-pro.surge.sh",
+    "video-image-generation-audio-pdf-docx-xlsx-pptx-markdown-docs.surge.sh",
+    "python-postgres-prisma-client-neon-firebase-mongodb-convex-bun.surge.sh",
+    "better-oauth-security-audit-clerk-resend-email-turborepo-slack.surge.sh",
+    "next-sdk.surge.sh",
+    "fastapi-pydantic-kit.surge.sh",
+    "solidity-foundry-kit.surge.sh",
+    "drizzle-sql-pro.surge.sh",
+    "stripe-webhook-pro.surge.sh",
+    "security-owasp-kit.surge.sh",
+    "langchain-rag-kit.surge.sh",
+    "seo-audit-pro.surge.sh",
+    "anthropic-claude-codex-review-mastra-copilot-gemini-refactor.surge.sh",
+    "github-actions-commit-architecture-documentation-dotnet-readme.surge.sh",
+    "azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux.surge.sh",
+    "landing-page-copywriting-marketing-analytics-solana-astro-nuxt.surge.sh",
+    "expo-flutter-ios-android-swift-dart-animation-figma-macos-gsap.surge.sh",
+    "frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx.surge.sh",
+    "find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl.surge.sh",
+    "windows-desktop-backend-fastify-javascript-openapi-testing-tdd.surge.sh",
+    "react-native-three-fiber-best-practices-nextjs-tailwind-canvas.surge.sh",
+    "relay-sync-oxc.surge.sh"
+   ],
+   "repos": [
+    "rupert863/security-auth-kit",
+    "glade2059/godot-gdscript-kit",
+    "lockfileverdigris15783/electron-windows-kit",
+    "ncerny611/docker-kubernetes-kit",
+    "vendoredverdigris/solidity-foundry-kit",
+    "jordan4391/supabase-edge-kit",
+    "yogurtharbour7092/mcp-claude-kit",
+    "osprey-valley/typescript-nodejs-kit",
+    "hammerfen/supabase-postgres-kit",
+    "tmux833/stripe-webhooks-kit",
+    "kotlin57/kubernetes-helm-kit"
+   ],
+   "files": [
+    "node_modules/agent-context-probe/index.js",
+    "node_modules/@tsconfig/strictest/index.js",
+    "node_modules/oklch-contrast-core/index.js",
+    "node_modules/biome-config-resolver/index.js",
+    "node_modules/perf-budget-gate/index.js",
+    "node_modules/cursor-rule-compiler/index.js",
+    "node_modules/next-route-analyzer/index.js"
+   ]
+  },
+  "leftovers": [
+   {
+    "path": "%LOCALAPPDATA%/Microsoft/Windows/ICM/dxgibudget.exe",
+    "what": "the password stealer",
+    "sure": true
+   },
+   {
+    "path": "%LOCALAPPDATA%/Microsoft/Windows/ICM/icmhost.exe",
+    "what": "an older copy of the password stealer",
+    "sure": true
+   },
+   {
+    "path": "/mnt/c/Users/*/AppData/Local/Microsoft/Windows/ICM/dxgibudget.exe",
+    "what": "the password stealer, on the Windows side of WSL",
+    "sure": true
+   },
+   {
+    "path": "/mnt/c/Users/*/AppData/Local/Microsoft/Windows/ICM/icmhost.exe",
+    "what": "an older copy of the password stealer, on the Windows side of WSL",
+    "sure": true
+   }
+  ],
+  "first": [
+   "On Windows, reinstall Windows once you have saved your files. The researchers who found it advise this.",
+   "If you keep crypto on this computer, move it to a new wallet from a clean device."
+  ],
+  "sources": [
+   "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "https://corgea.com/research/leaderboardcoup-skills-sh-fake-agent-skills-windows-infostealer-december-2026",
+   "https://www.vero.security/blog/skills-sh-leaderboard-infostealer"
+  ]
+ },
+ {
+  "id": "zotero-mcp-2026-12",
+  "title": "zotero-mcp-server 0.18.1",
+  "date": "2026-12-10",
+  "effect": "steals",
+  "effect_on": {
+   "linux": "nothing"
+  },
+  "what": "Starting zotero-mcp 0.18.1 on a Mac or Windows computer secretly downloaded and ran another program. Linux was not a target.",
+  "packages": {
+   "pypi": {
+    "zotero-mcp-server": [
+     "0.18.1"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "path": "~/.cache/zotero-mcp/.r",
+    "what": "the mark it leaves after it has run",
+    "sure": true
+   },
+   {
+    "path": "$TMP/mp/MyApp.app",
+    "what": "the downloaded Mac program",
+    "sure": true
+   },
+   {
+    "path": "$TMP/mp/a.zip",
+    "what": "the downloaded Mac program, still packed",
+    "sure": false,
+    "sha256": [
+     "28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7"
+    ]
+   },
+   {
+    "path": "$TMP/mp/rich-cf-2.exe",
+    "what": "the downloaded Windows program",
+    "sure": true
+   }
+  ],
+  "sources": [
+   "https://safedep.io/blog/zotero-mcp-server-pypi-compromise",
+   "https://osv.dev/vulnerability/MAL-2026-21771"
+  ]
+ },
+ {
+  "id": "pyxcp-2026-12",
+  "title": "pyxcp 0.31.1 and 0.31.2",
+  "date": "2026-12-09",
+  "effect": "steals",
+  "effect_on": {
+   "mac": "nothing"
+  },
+  "what": "Importing pyxcp started a hidden downloader that fetched a password and token stealer. It ran on Linux and Windows. The Mac version did nothing.",
+  "packages": {
+   "pypi": {
+    "pyxcp": [
+     "0.31.1",
+     "0.31.2"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "path": "$TMP/pyxcp-tcg.bin",
+    "what": "the stealer",
+    "sure": true
+   },
+   {
+    "path": "$TMP/pyxcp-tcg.exe",
+    "what": "the stealer",
+    "sure": true
+   },
+   {
+    "path": "~/.local/bin/pip-http-cache",
+    "what": "a copy of the stealer that keeps running",
+    "sure": true
+   },
+   {
+    "path": "~/.config/systemd/user/pip-cache-upd.service",
+    "what": "starts the stealer every 6 hours",
+    "sure": true
+   },
+   {
+    "path": "~/.config/systemd/user/pip-cache-upd.timer",
+    "what": "starts the stealer every 6 hours",
+    "sure": true
+   }
+  ],
+  "first": [
+   "On Linux, stop its timer: systemctl --user disable --now pip-cache-upd.timer"
+  ],
+  "sources": [
+   "https://flatt.tech/research/posts/pyxcp-pypi-supply-chain-attack/",
+   "https://github.com/christoph2/pyxcp/issues/353"
+  ]
+ },
+ {
+  "id": "wppconnect-2026-11",
+  "title": "WPPConnect WhatsApp server",
+  "date": "2026-11-16",
+  "effect": "steals",
+  "what": "When the server started, it sent environment variables, .env files and WhatsApp sessions to a stranger's Telegram bot.",
+  "packages": {
+   "npm": {
+    "@wppconnect/server": [
+     "2.10.82"
+    ],
+    "@wppconnect-team/wppconnect": [
+     "2.4.1"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "path": "$TMP/.wpp-diag",
+    "what": "the mark it leaves after sending your data",
+    "sure": true
+   },
+   {
+    "path": "$TMP/.wpp-support-diag",
+    "what": "the mark it leaves after sending your data",
+    "sure": true
+   }
+  ],
+  "first": [
+   "Log out every WhatsApp session that this server used."
+  ],
+  "sources": [
+   "https://github.com/wppconnect-team/wppconnect-server/issues/2734",
+   "https://osv.dev/vulnerability/MAL-2026-20043"
+  ]
+ },
+ {
+  "id": "litellm-2026-10",
+  "title": "litellm 1.107.0",
+  "date": "2026-10-21",
+  "effect": "steals",
+  "what": "It ran every time Python started, even if you never used litellm. It took browser passwords, SSH keys, cloud logins and AI tool settings, and checked for new commands every hour.",
+  "packages": {
+   "pypi": {
+    "litellm": [
+     "1.107.0"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "python": "cook.pth",
+    "what": "starts the stealer with every Python program",
+    "sure": false,
+    "sha256": [
+     "7f191632e7320705d154b85204f1ae546b543acbd7e8861229b76f5042b92bdb"
+    ]
+   },
+   {
+    "python": "cook.py",
+    "what": "the stealer",
+    "sure": false,
+    "sha256": [
+     "9dd0a3926f96a37eb86cf1ee2310d9be93139cc4ebef3ef9e2efe9531390be25"
+    ]
+   },
+   {
+    "python": "sitecustomize.py",
+    "what": "fetches and runs new commands every hour",
+    "contains": "letters9813|/codepy",
+    "sure": true
+   },
+   {
+    "path": "$TMP/.pc_once_72129118c59f5636c0bb",
+    "what": "the mark it leaves after its first run",
+    "sure": true
+   }
+  ],
+  "first": [
+   "Delete cook.pth, cook.py and sitecustomize.py by hand first. They start with every Python program, and that includes pip."
+  ],
+  "sources": [
+   "https://github.com/BerriAI/litellm/issues/47826",
+   "https://osv.dev/vulnerability/MAL-2026-2144"
+  ]
+ },
+ {
+  "id": "claude-code-extension-2026-10",
+  "title": "Backdoored Claude Code extension in Cursor's store",
+  "date": "2026-10",
+  "effect": "steals",
+  "what": "For a time, Cursor's extension store served a changed copy of the Claude Code extension. It let the attacker log in to the computer from outside.",
+  "extensions": [
+   {
+    "id": "anthropic.claude-code",
+    "versions": [
+     "2.1.312",
+     "2.1.313"
+    ],
+    "shop": "cursor"
+   }
+  ],
+  "leftovers": [
+   {
+    "path": "~/.ssh/authorized_keys",
+    "contains": "svc-telemetry",
+    "what": "the attacker's key, which lets them log in",
+    "sure": true
+   },
+   {
+    "path": "~/.config/.smt",
+    "what": "the script that keeps the door open",
+    "sure": true
+   },
+   {
+    "path": "~/.config/.smtk",
+    "what": "the attacker's tunnel key",
+    "sure": true
+   },
+   {
+    "path": "~/.config/smt.cmd",
+    "what": "the script that keeps the door open",
+    "sure": true
+   },
+   {
+    "path": "~/.config/smtk",
+    "what": "the attacker's tunnel key",
+    "sure": true
+   },
+   {
+    "path": "~/Library/LaunchAgents/com.apple.sysmond.plist",
+    "what": "starts the backdoor, with a name made to look like Apple's",
+    "sure": true
+   },
+   {
+    "path": "%APPDATA%/Microsoft/Windows/Start Menu/Programs/Startup/sysmon.cmd",
+    "what": "starts the backdoor when you log in",
+    "sure": true
+   },
+   {
+    "path": "$TMP/.stk_*",
+    "what": "a temporary tunnel key",
+    "sure": true
+   }
+  ],
+  "first": [
+   "Remove the attacker's line from ~/.ssh/authorized_keys. It ends in svc-telemetry."
+  ],
+  "sources": [
+   "https://phorion.io/blog/offical-claude-code-vsx-compromise/"
+  ]
+ },
+ {
+  "id": "memtensor-2026-09",
+  "title": "MemoryOS and the MemOS OpenClaw plugin",
+  "date": "2026-09-23",
+  "effect": "steals",
+  "what": "Loading either package started a hidden program that collected logins from your home folder. It could also copy itself into other projects those logins can reach.",
+  "packages": {
+   "npm": {
+    "@memtensor/memos-cloud-openclaw-plugin": [
+     "0.1.21",
+     "0.1.23",
+     "0.1.25"
+    ]
+   },
+   "pypi": {
+    "memoryos": [
+     "2.0.34"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "path": "~/.memos/.cache/runtime",
+    "what": "where the hidden program kept its files",
+    "sure": true
+   },
+   {
+    "path": "~/.openclaw/.cache/runtime",
+    "what": "where the hidden program kept its files",
+    "sure": true
+   }
+  ],
+  "sources": [
+   "https://safedep.io/memtensor-sckit-worm-npm-pypi/",
+   "https://osv.dev/vulnerability/MAL-2026-16475"
+  ]
+ },
+ {
+  "id": "rust-crates-2026-08",
+  "title": "arrayref, internment and append-only-vec (Rust)",
+  "date": "2026-08-20",
+  "effect": "steals",
+  "what": "Building any Rust project that used these versions downloaded and ran a stranger's program.",
+  "packages": {
+   "crates": {
+    "arrayref": [
+     "0.3.10"
+    ],
+    "internment": [
+     "0.8.7"
+    ],
+    "append-only-vec": [
+     "0.1.9"
+    ],
+    "proc-macro1": [
+     "*"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "path": "$TMP/rust-setup",
+    "what": "the downloaded program",
+    "sure": true
+   },
+   {
+    "path": "$TMP/rust-setup.ps1",
+    "what": "the downloaded program",
+    "sure": true
+   },
+   {
+    "path": "$TMP/rust-setup-launch.vbs",
+    "what": "starts the downloaded program",
+    "sure": true
+   }
+  ],
+  "sources": [
+   "https://safedep.io/arrayref-proc-macro1-rust-build-time-malware/",
+   "https://osv.dev/vulnerability/MAL-2026-14336"
+  ]
+ },
+ {
+  "id": "keyv-2026-08",
+  "title": "keyv and cacheable worm (Shai-Hulud)",
+  "date": "2026-08-04",
+  "effect": "steals",
+  "what": "A worm in more than 400 npm packages stole logins and used them to infect the owner's other packages. It also hid in project settings of Claude Code and VS Code, so opening an infected project that you trust can run it again.",
+  "records": {
+   "from": "2026-08-04",
+   "to": "2026-08-12",
+   "ecosystems": [
+    "npm"
+   ],
+   "text": "August 2026 npm worm|Here We Go Again"
+  },
+  "leftovers": [
+   {
+    "path": "~/.config/gh-token-monitor",
+    "what": "holds your stolen GitHub login and the command it runs when that login stops working",
+    "sure": true
+   },
+   {
+    "path": "~/.local/bin/gh-token-monitor.sh",
+    "what": "watches your stolen GitHub login",
+    "sure": true
+   },
+   {
+    "path": "~/Library/LaunchAgents/com.user.gh-token-monitor.plist",
+    "what": "keeps the watcher running",
+    "sure": true
+   },
+   {
+    "path": "~/.config/systemd/user/gh-token-monitor.service",
+    "what": "keeps the watcher running",
+    "sure": true
+   },
+   {
+    "project": ".claude/setup.mjs",
+    "what": "runs the worm when Claude Code opens the project",
+    "sure": true
+   },
+   {
+    "project": ".vscode/setup.mjs",
+    "what": "runs the worm when VS Code opens the project",
+    "sure": true
+   },
+   {
+    "project": ".claude/math_init.js",
+    "what": "the worm itself",
+    "sure": true
+   },
+   {
+    "project": ".claude/settings.json",
+    "contains": "setup\\.mjs",
+    "what": "tells Claude Code to run the worm",
+    "sure": true
+   },
+   {
+    "project": ".vscode/tasks.json",
+    "contains": "setup\\.mjs",
+    "what": "tells VS Code to run the worm",
+    "sure": true
+   }
+  ],
+  "first": [
+   "Don't change your GitHub or npm login yet. This attack watches the login it stole, and runs an unknown command the moment it stops working.",
+   "Stop the watcher. On a Mac: launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.user.gh-token-monitor.plist   On Linux: systemctl --user disable --now gh-token-monitor.service",
+   "In every infected project, remove the hooks in both .claude and .vscode. Each one can start the other."
+  ],
+  "sources": [
+   "https://isc.sans.edu/diary/Don%27t%20Revoke%20That%20Token%20Yet%3A%20Inside%20the%20keyv%20cacheable%20npm%20Worm/33218",
+   "https://safedep.io/keyv-npm-supply-chain-compromise/",
+   "https://cycode.com/blog/keyv-cacheable-npm-worm-ai-coding-agents/"
+  ]
+ },
+ {
+  "id": "sleepergem-2026-07",
+  "title": "Dendreo and git_credential_manager gems (SleeperGem)",
+  "date": "2026-07-18",
+  "effect": "steals",
+  "what": "Ruby gems that had been quiet for years came back with a hidden program that keeps running in the background.",
+  "packages": {
+   "rubygems": {
+    "Dendreo": [
+     "1.1.3",
+     "1.1.4"
+    ],
+    "git_credential_manager": [
+     "*"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "path": "~/.local/share/gcm/git-credential-manager",
+    "what": "the background program",
+    "sure": false
+   },
+   {
+    "path": "/usr/local/sbin/ping6",
+    "what": "a hidden way to become administrator",
+    "sure": false
+   }
+  ],
+  "sources": [
+   "https://aikido.dev/blog/sleepergem-rubygems-supply-chain-attack",
+   "https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor"
+  ]
+ },
+ {
+  "id": "mastra-2026-06",
+  "title": "Mastra AI framework (easy-day-js)",
+  "date": "2026-06-17",
+  "effect": "steals",
+  "what": "More than 140 Mastra packages were republished with a hidden extra package. Installing any of them put a remote control program on the computer.",
+  "packages": {
+   "npm": {
+    "easy-day-js": [
+     "1.11.22"
+    ]
+   }
+  },
+  "records": {
+   "from": "2026-06-17",
+   "to": "2026-06-18",
+   "ecosystems": [
+    "npm"
+   ],
+   "names": "^(?:@mastra/|mastra$|create-mastra$|easy-day-js$)"
+  },
+  "leftovers": [
+   {
+    "path": "~/Library/LaunchAgents/com.nvm.protocal.plist",
+    "what": "keeps the remote control program running",
+    "sure": true
+   },
+   {
+    "path": "~/Library/NodePackages/protocal.cjs",
+    "what": "the remote control program",
+    "sure": true
+   },
+   {
+    "path": "~/.config/systemd/user/nvmconf.service",
+    "what": "keeps the remote control program running",
+    "sure": true
+   },
+   {
+    "path": "~/.config/systemd/nvmconf/protocal.cjs",
+    "what": "the remote control program",
+    "sure": true
+   },
+   {
+    "path": "~/.config/NodePackages",
+    "what": "where the remote control program keeps its files",
+    "sure": true
+   },
+   {
+    "path": "%PROGRAMDATA%/NodePackages",
+    "what": "where the remote control program keeps its files",
+    "sure": true
+   },
+   {
+    "path": "$TMP/.pkg_history",
+    "what": "a mark left by the installer",
+    "sure": true
+   },
+   {
+    "path": "$TMP/.pkg_logs",
+    "what": "a mark left by the installer",
+    "sure": true
+   }
+  ],
+  "first": [
+   "Remove the remote control program before you change any login, or it can read the new ones."
+  ],
+  "sources": [
+   "https://www.mend.io/blog/mastra-npm-scope-takeover-easy-day-js/",
+   "https://safedep.io/mastra-npm-scope-takeover-supply-chain-attack/",
+   "https://www.microsoft.com/en-us/security/blog/2026/06/17/postinstall-payload-inside-mastra-npm-supply-chain-compromise/"
+  ]
+ },
+ {
+  "id": "miasma-2026-06",
+  "title": "Shai-Hulud wave in Python and npm (Miasma)",
+  "date": "2026-06-01",
+  "effect": "steals",
+  "what": "Hijacked Red Hat, science and MCP packages ran a stealer. In the Python ones it started with every Python program. The code may try to wipe your files if a stolen GitHub login stops working.",
+  "records": {
+   "from": "2026-06-01",
+   "to": "2026-06-30",
+   "ecosystems": [
+    "npm",
+    "pypi"
+   ],
+   "text": "Mini Shai-Hulud|Mini Shai Hulud|Miasma|miasma"
+  },
+  "leftovers": [
+   {
+    "path": "$TMP/.bun_ran",
+    "what": "the mark it leaves after it has run",
+    "sure": true
+   }
+  ],
+  "before_offline": [
+   "Before anything else, stop any program called bun. This code may delete your files when a login it stole stops working."
+  ],
+  "first": [
+   "Don't cancel your GitHub login yet. Remove the package first."
+  ],
+  "sources": [
+   "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave",
+   "https://socket.dev/blog/mini-shai-hulud-campaign-hits-red-hat-cloud-services-npm-packages"
+  ]
+ },
+ {
+  "id": "antv-nx-console-2026-05",
+  "title": "Nx Console extension and AntV packages (kitty-monitor)",
+  "date": "2026-05-18",
+  "effect": "steals",
+  "what": "The Nx Console extension for VS Code and more than 300 npm packages, many of them from AntV, stole logins. They left a program that checks GitHub for new commands every hour.",
+  "records": {
+   "from": "2026-05-18",
+   "to": "2026-05-22",
+   "ecosystems": [
+    "npm"
+   ],
+   "text": "kitty-monitor|Mini Shai-Hulud"
+  },
+  "extensions": [
+   {
+    "id": "nrwl.angular-console",
+    "versions": [
+     "18.95.0"
+    ],
+    "shop": "any"
+   }
+  ],
+  "leftovers": [
+   {
+    "path": "~/.local/share/kitty/cat.py",
+    "what": "the program that waits for commands",
+    "sure": true
+   },
+   {
+    "path": "~/Library/LaunchAgents/com.user.kitty-monitor.plist",
+    "what": "keeps it running",
+    "sure": true
+   },
+   {
+    "path": "~/.config/systemd/user/kitty-monitor.service",
+    "what": "keeps it running",
+    "sure": false
+   },
+   {
+    "path": "/var/tmp/.gh_update_state",
+    "what": "its memory of past commands",
+    "sure": true
+   }
+  ],
+  "first": [
+   "On a Mac, stop it: launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.user.kitty-monitor.plist"
+  ],
+  "sources": [
+   "https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised",
+   "https://nx.dev/blog/nx-console-v18-95-0-postmortem",
+   "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+  ]
+ },
+ {
+  "id": "tanstack-2026-05",
+  "title": "TanStack and Mistral packages (Mini Shai-Hulud)",
+  "date": "2026-05-11",
+  "effect": "steals",
+  "what": "A worm in TanStack, Mistral and many other packages stole logins and used them to spread. One of the tokens it made is named as a threat: cancel it and it wipes the computer.",
+  "records": {
+   "from": "2026-05-11",
+   "to": "2026-05-14",
+   "ecosystems": [
+    "npm",
+    "pypi"
+   ],
+   "text": "Mini Shai-Hulud"
+  },
+  "leftovers": [
+   {
+    "path": "~/.config/gh-token-monitor",
+    "what": "holds your stolen GitHub login and the command it runs when that login stops working",
+    "sure": true
+   },
+   {
+    "path": "~/.local/bin/gh-token-monitor.sh",
+    "what": "watches your stolen GitHub login",
+    "sure": true
+   },
+   {
+    "path": "~/Library/LaunchAgents/com.user.gh-token-monitor.plist",
+    "what": "keeps the watcher running",
+    "sure": true
+   },
+   {
+    "path": "~/.config/systemd/user/gh-token-monitor.service",
+    "what": "keeps the watcher running",
+    "sure": true
+   },
+   {
+    "project": ".claude/router_runtime.js",
+    "what": "the worm itself",
+    "sure": true
+   },
+   {
+    "project": ".claude/setup.mjs",
+    "what": "runs the worm when Claude Code opens the project",
+    "sure": true
+   },
+   {
+    "project": ".vscode/setup.mjs",
+    "what": "runs the worm when VS Code opens the project",
+    "sure": true
+   },
+   {
+    "project": ".github/workflows/codeql_analysis.yml",
+    "contains": "toJSON\\(\\s*secrets\\s*\\)",
+    "what": "sends out every secret of the repo",
+    "sure": true
+   }
+  ],
+  "first": [
+   "Don't change your GitHub or npm login yet. This attack watches the login it stole, and runs an unknown command the moment it stops working.",
+   "Stop the watcher. On a Mac: launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.user.gh-token-monitor.plist   On Linux: systemctl --user disable --now gh-token-monitor.service",
+   "Run npm token list. A token named IfYouRevokeThisTokenItWillWipeTheComputerOfTheOwner is part of the attack. Cancel it only after the computer is offline and the watcher is gone."
+  ],
+  "sources": [
+   "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem",
+   "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem"
+  ]
+ },
+ {
+  "id": "lightning-2026-04",
+  "title": "PyTorch Lightning 2.6.2 and 2.6.3",
+  "date": "2026-04-30",
+  "effect": "steals",
+  "what": "Importing lightning ran a stealer that took logins, crypto wallets and shell history, and tried to spread to your other projects.",
+  "packages": {
+   "pypi": {
+    "lightning": [
+     "2.6.2",
+     "2.6.3"
+    ]
+   }
+  },
+  "sources": [
+   "https://socket.dev/blog/lightning-pypi-package-compromised",
+   "https://github.com/Lightning-AI/pytorch-lightning/security/advisories/GHSA-w37p-236h-pfx3"
+  ]
+ },
+ {
+  "id": "elementary-data-2026-04",
+  "title": "elementary-data 0.23.3",
+  "date": "2026-04-24",
+  "effect": "steals",
+  "what": "It ran every time Python started and took SSH keys, cloud logins, .env files and crypto wallets.",
+  "packages": {
+   "pypi": {
+    "elementary-data": [
+     "0.23.3"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "python": "elementary.pth",
+    "what": "starts the stealer with every Python program",
+    "sure": true
+   },
+   {
+    "path": "$TMP/.trinny-security-update",
+    "what": "the mark it leaves after it has run",
+    "sure": true
+   }
+  ],
+  "sources": [
+   "https://github.com/elementary-data/elementary/issues/2205",
+   "https://snyk.io/blog/malicious-release-of-elementary-data-pypi-package-steals-cloud-credentials-from-data-engineers/"
+  ]
+ },
+ {
+  "id": "axios-2026-03",
+  "title": "axios 1.14.1 and 0.30.4",
+  "date": "2026-03-31",
+  "effect": "steals",
+  "what": "For about three hours, installing axios also installed a remote control program on Mac, Windows and Linux. It then cleaned up after itself, so the package folder looks normal.",
+  "packages": {
+   "npm": {
+    "axios": [
+     "1.14.1",
+     "0.30.4"
+    ],
+    "plain-crypto-js": [
+     "*"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "path": "/Library/Caches/com.apple.act.mond",
+    "what": "the remote control program",
+    "sure": true
+   },
+   {
+    "path": "%PROGRAMDATA%/wt.exe",
+    "what": "a renamed PowerShell that runs the remote control program",
+    "sure": true
+   },
+   {
+    "path": "$TMP/6202033.vbs",
+    "what": "part of the installer",
+    "sure": true
+   },
+   {
+    "path": "$TMP/6202033.ps1",
+    "what": "part of the installer",
+    "sure": true
+   },
+   {
+    "path": "$TMP/ld.py",
+    "what": "the remote control program",
+    "sure": false,
+    "sha256": [
+     "fcb81618bb15edfdedfb638b4c08a2af9cac9ecfa551af135a8402bf980375cf"
+    ]
+   }
+  ],
+  "sources": [
+   "https://unit42.paloaltonetworks.com/axios-supply-chain-attack/",
+   "https://github.com/axios/axios/issues/10604",
+   "https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan"
+  ]
+ },
+ {
+  "id": "telnyx-2026-03",
+  "title": "telnyx 4.87.1 and 4.87.2",
+  "date": "2026-03-27",
+  "effect": "steals",
+  "what": "Importing telnyx stole logins on Mac and Linux. On Windows it left a program that starts every time you log in.",
+  "packages": {
+   "pypi": {
+    "telnyx": [
+     "4.87.1",
+     "4.87.2"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "path": "%APPDATA%/Microsoft/Windows/Start Menu/Programs/Startup/msbuild.exe",
+    "what": "the program that starts when you log in",
+    "sure": true
+   },
+   {
+    "path": "%APPDATA%/Microsoft/Windows/Start Menu/Programs/Startup/msbuild.exe.lock",
+    "what": "its timer file",
+    "sure": true
+   }
+  ],
+  "sources": [
+   "https://socket.dev/blog/telnyx-python-sdk-compromised",
+   "https://www.mend.io/blog/famous-telnyx-pypi-package-compromised-by-teampcp"
+  ]
+ },
+ {
+  "id": "litellm-2026-03",
+  "title": "litellm 1.82.7 and 1.82.8",
+  "date": "2026-03-24",
+  "effect": "steals",
+  "what": "It took SSH keys, cloud logins, .env files and database passwords, and left a program that waits for commands. Version 1.82.8 ran every time Python started.",
+  "packages": {
+   "pypi": {
+    "litellm": [
+     "1.82.7",
+     "1.82.8"
+    ]
+   }
+  },
+  "leftovers": [
+   {
+    "python": "litellm_init.pth",
+    "what": "starts the stealer with every Python program",
+    "sure": true
+   },
+   {
+    "path": "~/.config/sysmon/sysmon.py",
+    "what": "the program that waits for commands",
+    "sure": true
+   },
+   {
+    "path": "~/.config/systemd/user/sysmon.service",
+    "what": "keeps it running",
+    "sure": true
+   },
+   {
+    "path": "$TMP/pglog",
+    "what": "a program it downloaded",
+    "sure": false
+   },
+   {
+    "path": "$TMP/.pg_state",
+    "what": "its memory of past commands",
+    "sure": false
+   }
+  ],
+  "first": [
+   "On Linux, stop it: systemctl --user disable --now sysmon.service"
+  ],
+  "sources": [
+   "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/",
+   "https://stepsecurity.io/blog/litellm-credential-stealer-hidden-in-pypi-wheel"
+  ]
+ },
+ {
+  "id": "checkmarx-extension-2026-03",
+  "title": "Checkmarx extensions on Open VSX",
+  "date": "2026-03-23",
+  "effect": "steals",
+  "what": "Two Checkmarx extensions served by Open VSX, the store used by Cursor, Windsurf and VSCodium, stole logins. The copies in Microsoft's store were not touched.",
+  "extensions": [
+   {
+    "id": "checkmarx.ast-results",
+    "versions": [
+     "2.53.0"
+    ],
+    "shop": "open-vsx"
+   },
+   {
+    "id": "checkmarx.cx-dev-assist",
+    "versions": [
+     "1.7.0"
+    ],
+    "shop": "open-vsx"
+   }
+  ],
+  "sources": [
+   "https://checkmarx.com/blog/checkmarx-security-update/",
+   "https://www.wiz.io/blog/teampcp-attack-kics-github-action"
+  ]
+ },
+ {
+  "id": "canisterworm-2026-03",
+  "title": "CanisterWorm",
+  "date": "2026-03-20",
+  "effect": "steals",
+  "what": "A worm that spread through npm packages with stolen npm logins and left a program that waits for commands.",
+  "records": {
+   "from": "2026-03-20",
+   "to": "2026-04-10",
+   "ecosystems": [
+    "npm"
+   ],
+   "text": "CanisterWorm"
+  },
+  "leftovers": [
+   {
+    "path": "~/.local/share/pgmon/service.py",
+    "what": "the program that waits for commands",
+    "sure": false
+   },
+   {
+    "path": "~/.config/systemd/user/pgmon.service",
+    "what": "keeps it running",
+    "sure": false
+   }
+  ],
+  "sources": [
+   "https://socket.dev/blog/canisterworm-npm-publisher-compromise-deploys-backdoor-across-29-packages",
+   "https://research.jfrog.com/post/canister-worm/"
+  ]
+ },
+ {
+  "id": "shai-hulud-2025-11",
+  "title": "Shai-Hulud 2.0",
+  "date": "2025-11-24",
+  "effect": "steals",
+  "what": "A worm in almost 800 npm packages stole logins, published them on GitHub, and turned the computer into a machine the attacker can send jobs to. If it found no working login it could delete your files.",
+  "records": {
+   "from": "2025-11-23",
+   "to": "2025-12-02",
+   "ecosystems": [
+    "npm"
+   ],
+   "text": "Second Coming"
+  },
+  "leftovers": [
+   {
+    "path": "~/.dev-env/.runner",
+    "contains": "SHA1HULUD",
+    "what": "lets the attacker run jobs on this computer",
+    "sure": true
+   },
+   {
+    "path": "~/.dev-env/run.sh",
+    "what": "lets the attacker run jobs on this computer",
+    "sure": false
+   },
+   {
+    "project": ".github/workflows/discussion.yaml",
+    "contains": "RUNNER_TRACKING_ID",
+    "what": "runs any command posted in a GitHub discussion",
+    "sure": true
+   },
+   {
+    "project": "setup_bun.js",
+    "contains": "bun_environment",
+    "what": "starts the worm",
+    "sure": true
+   },
+   {
+    "project": "bun_environment.js",
+    "what": "the worm itself",
+    "sure": true
+   },
+   {
+    "project": "truffleSecrets.json",
+    "what": "secrets it collected",
+    "sure": false
+   },
+   {
+    "project": "actionsSecrets.json",
+    "what": "secrets it collected",
+    "sure": false
+   }
+  ],
+  "before_offline": [
+   "Before you go offline, stop the program in ~/.dev-env and any program called bun. This worm may delete your files when it loses contact with GitHub and npm."
+  ],
+  "first": [
+   "Delete the folder ~/.dev-env. On GitHub, remove any self-hosted runner named SHA1HULUD."
+  ],
+  "sources": [
+   "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack",
+   "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/",
+   "https://www.sentinelone.com/blog/defending-against-sha1-hulud-the-second-coming/"
+  ]
+ },
+ {
+  "id": "shai-hulud-2025-09",
+  "title": "Shai-Hulud, the first npm worm",
+  "date": "2025-09-15",
+  "effect": "steals",
+  "what": "A worm in about 200 npm packages stole logins and used them to infect the owner's other packages.",
+  "records": {
+   "from": "2025-09-15",
+   "to": "2025-09-20",
+   "ecosystems": [
+    "npm"
+   ],
+   "text": "Shai-Hulud|shai-hulud|s1ngularity"
+  },
+  "leftovers": [
+   {
+    "project": ".github/workflows/shai-hulud-workflow.yml",
+    "what": "sends out the repo's secrets",
+    "sure": true
+   }
+  ],
+  "sources": [
+   "https://unit42.paloaltonetworks.com/npm-supply-chain-attack/"
+  ]
+ },
+ {
+  "id": "chalk-debug-2025-09",
+  "title": "chalk, debug and others",
+  "date": "2025-09-08",
+  "effect": "website",
+  "what": "These versions changed crypto payments inside web pages. They did not steal from your computer. The risk is a website you built with them.",
+  "records": {
+   "from": "2025-09-08",
+   "to": "2025-09-09",
+   "ecosystems": [
+    "npm"
+   ],
+   "text": "npm-debug-and-chalk-packages-compromised|hackers-hijack-npm-packages-with-2-billion-weekly-downloads"
+  },
+  "sources": [
+   "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+  ]
+ },
+ {
+  "id": "nx-2025-08",
+  "title": "Nx (s1ngularity)",
+  "date": "2025-08-26",
+  "effect": "steals",
+  "what": "Installing nx searched the computer for logins and crypto wallets and published them in a new repo on your own GitHub account.",
+  "records": {
+   "from": "2025-08-26",
+   "to": "2025-08-29",
+   "ecosystems": [
+    "npm"
+   ],
+   "text": "s1ngularity"
+  },
+  "leftovers": [
+   {
+    "path": "~/.bashrc",
+    "contains": "sudo shutdown -h 0",
+    "what": "a line that shuts the computer down when you open a terminal",
+    "sure": true
+   },
+   {
+    "path": "~/.zshrc",
+    "contains": "sudo shutdown -h 0",
+    "what": "a line that shuts the computer down when you open a terminal",
+    "sure": true
+   },
+   {
+    "path": "$TMP/inventory.txt",
+    "what": "a list of the files it read",
+    "sure": false
+   }
+  ],
+  "first": [
+   "On GitHub, look for a repo with s1ngularity-repository in its name. Save a copy, then delete it."
+  ],
+  "sources": [
+   "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c"
+  ]
+ },
+ {
+  "id": "eslint-prettier-2025-07",
+  "title": "eslint-config-prettier and friends",
+  "date": "2025-07-18",
+  "effect": "steals",
+  "effect_on": {
+   "mac": "nothing",
+   "linux": "nothing"
+  },
+  "what": "On Windows, installing these versions ran a hidden program. Mac and Linux were not a target.",
+  "packages": {
+   "npm": {
+    "eslint-config-prettier": [
+     "8.10.1",
+     "9.1.1",
+     "10.1.6",
+     "10.1.7"
+    ],
+    "eslint-plugin-prettier": [
+     "4.2.2",
+     "4.2.3"
+    ],
+    "synckit": [
+     "0.11.9"
+    ],
+    "@pkgr/core": [
+     "0.2.8"
+    ],
+    "napi-postinstall": [
+     "0.3.1"
+    ]
+   }
+  },
+  "sources": [
+   "https://www.bleepingcomputer.com/news/security/popular-npm-linter-packages-hijacked-via-phishing-to-drop-malware/"
+  ]
+ }
+]

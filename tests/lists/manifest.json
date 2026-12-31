@@ -1,0 +1,28 @@
+{
+ "built": "2026-12-31T00:00:00Z",
+ "counts": {
+  "attacks": 27,
+  "crates": 2,
+  "extensions": 38,
+  "go": 1,
+  "leftovers": 47,
+  "npm": 44,
+  "nuget": 1,
+  "packagist": 1,
+  "pypi": 13,
+  "rubygems": 4
+ },
+ "note": "A small frozen copy for the tests. The daily job never touches it.",
+ "sha256": {
+  "attacks.json": "37edbfdebb2e314c947da498bd642f44abd9efced909fb0994648d844a9b66c8",
+  "crates.tsv": "03d712d31f6832ac95eb51b73f93220c4928978142a03911027d49db793afcd8",
+  "extensions.tsv": "9f84151706625f174467aa80b774e4f45e0fedd14dcedc06003127e1df6e0eb9",
+  "go.tsv": "6c7c098cf12dbace6c9861a6aa89e5dadbb1d678213e7cd91c44997a6d008372",
+  "leftovers.tsv": "dead445d690aabe32ed9f98ca25cbe8d4aeb70f75355e31c00f21d88043c8a59",
+  "npm.tsv": "be578fbd42904882e8d7d345ed52cb5d52374551fb24c92732750ea2416207b8",
+  "nuget.tsv": "47a4ee37c213cb7ffa2c9bc247be7bd879e9baff66fe44b6f9e371f8428a0fc9",
+  "packagist.tsv": "01d012d3b5f3c96d0aabda14adeadadbd2a3dbe35706a7e00854aea93911ad49",
+  "pypi.tsv": "09ba82394170b6c0514bf6ec9da07b4e45139ffe446db0951a5313c80793e4b8",
+  "rubygems.tsv": "bc509e9e7504f2630a3c200af82b66328f681d9bfa4d0b89405e6220a91c2699"
+ }
+}

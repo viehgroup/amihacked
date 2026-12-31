@@ -1,0 +1,38 @@
+06a678fb-6fc1-623d-88d6-77ab9a4932cc.open-vs-embedded-browser	any	*	impersonation	removed by Microsoft	2026-03-21
+0miles.vscode-git-graph-alter	any	*	impersonation	removed by Microsoft	2026-06-15
+0x141c6.auto-open-previews	any	*	untrustworthy	removed by Microsoft	2026-07-10
+0x4fmr.ordova	any	*	untrustworthy	removed by Microsoft	2026-11-18
+0xs1rx58d3v.chatgpt-b0t	any	*	malware	removed by Microsoft	2025-03-18
+1237410.pw-ghost-code-helper	any	*	spam	removed by Microsoft	2026-10-30
+1237410.pw-inspector-handbook	any	*	spam	removed by Microsoft	2026-10-30
+498-00.cppformat	any	*	malware	removed by Microsoft	2025-10-02
+aquasecurityofficial.trivy-vulnerability-scanner	open-vsx	1.8.12 1.8.13	malware	MAL-2026-2230	2026-03-26
+azurecdninfo.edrtester	vscode	1.0.4	malware	MAL-2026-16010	2026-09-03
+cline-ai-main.cline-ai-agent	vscode	* 3.1.3	malware	MAL-2025-191157	2025-11-19
+codeinklingon.git-worktree-menu	open-vsx	* 1.0.9 1.0.91	malware	MAL-2025-191158	2025-11-19
+codejoy.codejoy-vscode-extension	open-vsx	* 1.8.3 1.8.4	malware	MAL-2025-191159	2025-11-19
+developmentinc.cfx-lua-vs	any	*	impersonation,malware	removed by Microsoft	2025-10-30
+developmentinc.kombai-vs	any	*	impersonation,malware	removed by Microsoft	2025-10-30
+effetmer.darkgpt	vscode	*	malware	MAL-2025-192568	2025-12-10
+ellacrity.recoil	open-vsx	* 0.7.4	malware	MAL-2025-191160	2025-11-19
+f490a06a-5144-6ee8-ace2-aa39a22f9831.pitcherpro	any	*	malware,untrustworthy	removed by Microsoft	2026-11-12
+ginfuru.better-nunjucks	open-vsx	* 0.3.2	malware	MAL-2025-191161	2025-11-19
+grrrck.positron-plus-1-e	open-vsx	* 0.0.71	malware	MAL-2025-191162	2025-11-19
+jeronimoekerdt.color-picker-universal	open-vsx	* 2.8.91	malware	MAL-2025-191163	2025-11-19
+jscearcy.rust-doc-viewer	open-vsx	* 4.2.1	malware	MAL-2025-191164	2025-11-19
+kaijialin.pvts	any	*	typo-squatting	removed by Microsoft	2025-05-06
+kleinesfilmroellchen.serenity-dsl-syntaxhighlight	open-vsx	* 0.3.2	malware	MAL-2025-191165	2025-11-19
+l-igh-t.vscode-theme-seti-folder	open-vsx	* 1.2.3	malware	MAL-2025-191166	2025-11-19
+lazowskianton.buildsmith	any	*	spam,untrustworthy	removed by Microsoft	2026-11-16
+lazowskianton.christmassmith	any	*	spam,untrustworthy	removed by Microsoft	2026-11-16
+nrwl.angular-console	open-vsx	18.95.0	malware	MAL-2026-5162	2026-06-01
+nrwl.angular-console	vscode	18.95.0	malware	MAL-2026-5161	2026-06-01
+papavault.papa-vault	any	*	expired domain	removed by Microsoft	2026-01-30
+price.automatic-printing-codem	any	*	potentially malicious	removed by Microsoft	2026-04-07
+price.automatic-recording-code	any	*	potentially malicious	removed by Microsoft	2026-04-07
+sanchuan.glm-copilot	any	*	malware,spam	removed by Microsoft	2026-01-31
+sanchuan.kimi-coding-copilot	any	*	malware,spam	removed by Microsoft	2026-01-31
+sirilmp.dark-theme-sm	open-vsx	* 3.11.4	malware	MAL-2025-191167	2025-11-19
+sissel.shopify-liquid	open-vsx	* 4.0.1	malware	MAL-2025-191168	2025-11-19
+srcery-colors.srcery-colors	open-vsx	* 0.3.9	malware	MAL-2025-191169	2025-11-19
+tretinv3.forts-api-extention	open-vsx	* 0.3.1	malware	MAL-2025-191170	2025-11-19
