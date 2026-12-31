@@ -25,7 +25,7 @@ COLUMNS, SIZE, LINE = 90, 13.5, 19.5
 CELL = SIZE * 0.602
 WIDTH = round(COLUMNS * CELL + 40)
 VISIBLE = 31
-COMMAND = "npx github:viehgroup/amihacked"
+COMMAND = "npx --allow-git=root github:viehgroup/amihacked"
 COLORS = {31: "#ff7b72", 32: "#3fb950", 33: "#e3b341", 30: "#0d1117", 97: "#ffffff"}
 FILLS = {41: "#da3633", 42: "#3fb950", 43: "#e3b341"}
 FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
