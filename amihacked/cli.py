@@ -98,10 +98,10 @@ def check(pc: Computer, args, tell) -> report.Result:
         notes.append(f"{more + 1} folders could not be opened, such as {first}." if more
                      else f"One folder could not be opened: {first}.")
     if whole and not args.also:
-        notes.append("Projects outside your home folder? Add them: amihacked --also FOLDER")
+        notes.append("Projects outside your home folder? Add this to the command: --also FOLDER")
     for d in m.other_disks[:5]:
         if not any(os.path.realpath(d).startswith(os.path.realpath(x)) for x in args.also):
-            problems.append(f"{pc.show(d)} is on another disk. To check it too: amihacked --also {pc.show(d)}")
+            problems.append(f"{pc.show(d)} is on another disk. To check it too, add this to the command: --also {pc.show(d)}")
     problems += m.unfinished
     return report.build(pc, lists, hits, left, here, checked, problems, notes,
                         "this computer" if whole else "this folder"), lists

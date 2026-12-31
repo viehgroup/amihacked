@@ -325,7 +325,8 @@ def screen(pc: Computer, r: Result, lists: Lists, color: bool = False, width: in
     if r.answer == NO:
         para("This looks for attacks that are already known. Run it again after the next big one.", 2, None, 2)
         if r.logins and r.scope == "this computer":
-            para(f"{len(r.logins)} kinds of login are stored here. See what a thief would get: amihacked logins", 2, None, 2)
+            kinds = f"{len(r.logins)} kinds of login are" if len(r.logins) > 1 else "One kind of login is"
+            para(f"{kinds} stored here. To see what a thief would get, add this to the command: logins", 2, None, 2)
     for n in r.notes:
         para(clean_text(n), 2, None, 2)
     while out and not out[-1]:
@@ -345,7 +346,8 @@ def logins_screen(pc: Computer, logins: List[Login], color: bool = False) -> str
     p = Paint(color)
     if not logins:
         return "\n  No stored logins found in the usual places.\n"
-    out = ["", f"  A thief on this computer could read {p(str(len(logins)) + ' kinds of login', 1)}."]
+    n = len(logins)
+    out = ["", f"  A thief on this computer could read {p(f'{n} kinds of login' if n > 1 else 'one kind of login', 1)}."]
     out.append("  " + p("amihacked only looks at whether each one is there. It never reads or shows what's inside.", 2))
     out.append("")
     wide = max(len(x.name) for x in logins) + 2
