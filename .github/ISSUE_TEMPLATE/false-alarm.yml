@@ -1,0 +1,16 @@
+name: False alarm
+description: amihacked said YES or MAYBE and you know it's wrong
+labels: ["false alarm"]
+body:
+  - type: textarea
+    attributes:
+      label: What did it say?
+      description: Paste the lines about this finding. Shorten your own paths if you like. Never paste tokens.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Why is it wrong?
+    validations:
+      required: true
