@@ -1,0 +1,19 @@
+name: Missing attack
+description: An attack is in the news and amihacked doesn't know it by name
+labels: ["new attack"]
+body:
+  - type: input
+    attributes:
+      label: Which package, extension or skill, and which versions?
+      placeholder: axios 1.14.1 and 0.30.4 on npm
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Link to the research
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Files it leaves on a computer
+      description: If the research lists any.
