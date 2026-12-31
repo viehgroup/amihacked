@@ -291,6 +291,21 @@ class Windows(Case):
         self.assertEqual(self.check().cases[0].attack["id"], "telnyx-2026-03")
 
 
+    @unittest.skipUnless(os.name == "nt", "only Windows has junctions")
+    def test_junctions(self):
+        import _winapi
+        c = self.c
+        # Every Windows home folder has old ones like this. AppData holds programs, not projects.
+        c.write("AppData/Roaming/app/package-lock.json", c.package_lock({"axios": "1.14.1"}))
+        _winapi.CreateJunction(c.at("AppData", "Roaming"), c.at("Application Data"))
+        self.assertEqual(self.check().answer, "no")
+        # One that leads to another place is where somebody keeps their projects.
+        elsewhere = os.path.join(self.top, "disk", "code")
+        c.write(os.path.join(elsewhere, "shop", "package-lock.json"), c.package_lock({"axios": "1.14.1"}))
+        _winapi.CreateJunction(elsewhere, c.at("code"))
+        self.assertEqual(self.check().answer, "maybe")
+
+
 class ExtensionsAndSkills(Case):
     def test_only_the_store_that_was_hit(self):
         self.c.extension("anthropic.claude-code", "2.1.312", ".vscode")
