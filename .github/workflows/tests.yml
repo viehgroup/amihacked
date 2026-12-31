@@ -1,0 +1,81 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, python: "3.9" }
+          - { os: ubuntu-24.04, python: "3.13" }
+          - { os: macos-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.9" }
+          - { os: windows-latest, python: "3.13" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -p "test_*.py"
+
+  # Real package managers and harmless packages that a test list calls bad.
+  live:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, need: "npm,pnpm,yarn,bun,pip,uv,cargo,gem,go" }
+          - { os: macos-latest, need: "npm,pnpm,yarn,bun,pip,uv" }
+          - { os: windows-latest, need: "npm,pnpm,yarn,bun,pip,uv" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.13"
+      - run: npm install -g pnpm@10 yarn@1 bun@1
+      - run: python -m pip install -q uv
+      - run: python tests/live.py --need ${{ matrix.need }}
+
+  # The GitHub Action has to stop a repo that asks for a bad version, and pass a clean one.
+  action:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - id: ready
+        run: |
+          if [ -f amihacked/data/manifest.json ]; then
+            echo "yes=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "The update job has not filled the lists yet."
+          fi
+      - if: steps.ready.outputs.yes
+        run: |
+          mkdir -p /tmp/bad /tmp/good
+          echo "pymilvus==3.0.6" > /tmp/bad/requirements.txt
+          echo "pymilvus==3.0.7" > /tmp/good/requirements.txt
+      - if: steps.ready.outputs.yes
+        id: bad
+        uses: ./
+        continue-on-error: true
+        with:
+          folder: /tmp/bad
+      - if: steps.ready.outputs.yes
+        id: good
+        uses: ./
+        with:
+          folder: /tmp/good
+      - if: steps.ready.outputs.yes
+        run: |
+          test "${{ steps.bad.outcome }}" = failure
+          test "${{ steps.bad.outputs.answer }}" = maybe
+          test "${{ steps.good.outputs.answer }}" = no
