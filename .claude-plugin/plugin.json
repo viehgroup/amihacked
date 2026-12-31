@@ -1,0 +1,10 @@
+{
+  "name": "amihacked",
+  "version": "0.1.0",
+  "description": "Ask \"am I hacked?\" and get an answer with evidence: checks this computer for known package, extension and AI skill attacks, now and in the past.",
+  "author": { "name": "VIEH Security Team", "url": "https://github.com/viehgroup" },
+  "homepage": "https://github.com/viehgroup/amihacked",
+  "repository": "https://github.com/viehgroup/amihacked",
+  "license": "MIT",
+  "keywords": ["security", "supply-chain", "incident-response", "malware"]
+}
