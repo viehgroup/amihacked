@@ -1,0 +1,66 @@
+{
+  "id": "shai-hulud-2025-11",
+  "title": "Shai-Hulud 2.0",
+  "date": "2025-11-24",
+  "effect": "steals",
+  "what": "A worm in almost 800 npm packages stole logins, published them on GitHub, and turned the computer into a machine the attacker can send jobs to. If it found no working login it could delete your files.",
+  "records": {
+    "from": "2025-11-23",
+    "to": "2025-12-02",
+    "ecosystems": [
+      "npm"
+    ],
+    "text": "Second Coming"
+  },
+  "leftovers": [
+    {
+      "path": "~/.dev-env/.runner",
+      "contains": "SHA1HULUD",
+      "what": "lets the attacker run jobs on this computer",
+      "sure": true
+    },
+    {
+      "path": "~/.dev-env/run.sh",
+      "what": "lets the attacker run jobs on this computer",
+      "sure": false
+    },
+    {
+      "project": ".github/workflows/discussion.yaml",
+      "contains": "RUNNER_TRACKING_ID",
+      "what": "runs any command posted in a GitHub discussion",
+      "sure": true
+    },
+    {
+      "project": "setup_bun.js",
+      "contains": "bun_environment",
+      "what": "starts the worm",
+      "sure": true
+    },
+    {
+      "project": "bun_environment.js",
+      "what": "the worm itself",
+      "sure": true
+    },
+    {
+      "project": "truffleSecrets.json",
+      "what": "secrets it collected",
+      "sure": false
+    },
+    {
+      "project": "actionsSecrets.json",
+      "what": "secrets it collected",
+      "sure": false
+    }
+  ],
+  "before_offline": [
+    "Before you go offline, stop the program in ~/.dev-env and any program called bun. This worm may delete your files when it loses contact with GitHub and npm."
+  ],
+  "first": [
+    "Delete the folder ~/.dev-env. On GitHub, remove any self-hosted runner named SHA1HULUD."
+  ],
+  "sources": [
+    "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack",
+    "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/",
+    "https://www.sentinelone.com/blog/defending-against-sha1-hulud-the-second-coming/"
+  ]
+}

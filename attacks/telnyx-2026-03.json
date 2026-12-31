@@ -1,0 +1,31 @@
+{
+  "id": "telnyx-2026-03",
+  "title": "telnyx 4.87.1 and 4.87.2",
+  "date": "2026-03-27",
+  "effect": "steals",
+  "what": "Importing telnyx stole logins on Mac and Linux. On Windows it left a program that starts every time you log in.",
+  "packages": {
+    "pypi": {
+      "telnyx": [
+        "4.87.1",
+        "4.87.2"
+      ]
+    }
+  },
+  "leftovers": [
+    {
+      "path": "%APPDATA%/Microsoft/Windows/Start Menu/Programs/Startup/msbuild.exe",
+      "what": "the program that starts when you log in",
+      "sure": true
+    },
+    {
+      "path": "%APPDATA%/Microsoft/Windows/Start Menu/Programs/Startup/msbuild.exe.lock",
+      "what": "its timer file",
+      "sure": true
+    }
+  ],
+  "sources": [
+    "https://socket.dev/blog/telnyx-python-sdk-compromised",
+    "https://www.mend.io/blog/famous-telnyx-pypi-package-compromised-by-teampcp"
+  ]
+}

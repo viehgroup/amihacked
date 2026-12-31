@@ -1,0 +1,68 @@
+{
+  "id": "tanstack-2026-05",
+  "title": "TanStack and Mistral packages (Mini Shai-Hulud)",
+  "date": "2026-05-11",
+  "effect": "steals",
+  "what": "A worm in TanStack, Mistral and many other packages stole logins and used them to spread. One of the tokens it made is named as a threat: cancel it and it wipes the computer.",
+  "records": {
+    "from": "2026-05-11",
+    "to": "2026-05-14",
+    "ecosystems": [
+      "npm",
+      "pypi"
+    ],
+    "text": "Mini Shai-Hulud"
+  },
+  "leftovers": [
+    {
+      "path": "~/.config/gh-token-monitor",
+      "what": "holds your stolen GitHub login and the command it runs when that login stops working",
+      "sure": true
+    },
+    {
+      "path": "~/.local/bin/gh-token-monitor.sh",
+      "what": "watches your stolen GitHub login",
+      "sure": true
+    },
+    {
+      "path": "~/Library/LaunchAgents/com.user.gh-token-monitor.plist",
+      "what": "keeps the watcher running",
+      "sure": true
+    },
+    {
+      "path": "~/.config/systemd/user/gh-token-monitor.service",
+      "what": "keeps the watcher running",
+      "sure": true
+    },
+    {
+      "project": ".claude/router_runtime.js",
+      "what": "the worm itself",
+      "sure": true
+    },
+    {
+      "project": ".claude/setup.mjs",
+      "what": "runs the worm when Claude Code opens the project",
+      "sure": true
+    },
+    {
+      "project": ".vscode/setup.mjs",
+      "what": "runs the worm when VS Code opens the project",
+      "sure": true
+    },
+    {
+      "project": ".github/workflows/codeql_analysis.yml",
+      "contains": "toJSON\\(\\s*secrets\\s*\\)",
+      "what": "sends out every secret of the repo",
+      "sure": true
+    }
+  ],
+  "first": [
+    "Don't change your GitHub or npm login yet. This attack watches the login it stole, and runs an unknown command the moment it stops working.",
+    "Stop the watcher. On a Mac: launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.user.gh-token-monitor.plist   On Linux: systemctl --user disable --now gh-token-monitor.service",
+    "Run npm token list. A token named IfYouRevokeThisTokenItWillWipeTheComputerOfTheOwner is part of the attack. Cancel it only after the computer is offline and the watcher is gone."
+  ],
+  "sources": [
+    "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem",
+    "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem"
+  ]
+}

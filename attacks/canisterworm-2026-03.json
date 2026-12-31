@@ -1,0 +1,31 @@
+{
+  "id": "canisterworm-2026-03",
+  "title": "CanisterWorm",
+  "date": "2026-03-20",
+  "effect": "steals",
+  "what": "A worm that spread through npm packages with stolen npm logins and left a program that waits for commands.",
+  "records": {
+    "from": "2026-03-20",
+    "to": "2026-04-10",
+    "ecosystems": [
+      "npm"
+    ],
+    "text": "CanisterWorm"
+  },
+  "leftovers": [
+    {
+      "path": "~/.local/share/pgmon/service.py",
+      "what": "the program that waits for commands",
+      "sure": false
+    },
+    {
+      "path": "~/.config/systemd/user/pgmon.service",
+      "what": "keeps it running",
+      "sure": false
+    }
+  ],
+  "sources": [
+    "https://socket.dev/blog/canisterworm-npm-publisher-compromise-deploys-backdoor-across-29-packages",
+    "https://research.jfrog.com/post/canister-worm/"
+  ]
+}

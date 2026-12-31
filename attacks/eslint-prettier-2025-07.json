@@ -1,0 +1,37 @@
+{
+  "id": "eslint-prettier-2025-07",
+  "title": "eslint-config-prettier and friends",
+  "date": "2025-07-18",
+  "effect": "steals",
+  "effect_on": {
+    "mac": "nothing",
+    "linux": "nothing"
+  },
+  "what": "On Windows, installing these versions ran a hidden program. Mac and Linux were not a target.",
+  "packages": {
+    "npm": {
+      "eslint-config-prettier": [
+        "8.10.1",
+        "9.1.1",
+        "10.1.6",
+        "10.1.7"
+      ],
+      "eslint-plugin-prettier": [
+        "4.2.2",
+        "4.2.3"
+      ],
+      "synckit": [
+        "0.11.9"
+      ],
+      "@pkgr/core": [
+        "0.2.8"
+      ],
+      "napi-postinstall": [
+        "0.3.1"
+      ]
+    }
+  },
+  "sources": [
+    "https://www.bleepingcomputer.com/news/security/popular-npm-linter-packages-hijacked-via-phishing-to-drop-malware/"
+  ]
+}

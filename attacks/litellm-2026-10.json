@@ -1,0 +1,50 @@
+{
+  "id": "litellm-2026-10",
+  "title": "litellm 1.107.0",
+  "date": "2026-10-21",
+  "effect": "steals",
+  "what": "It ran every time Python started, even if you never used litellm. It took browser passwords, SSH keys, cloud logins and AI tool settings, and checked for new commands every hour.",
+  "packages": {
+    "pypi": {
+      "litellm": [
+        "1.107.0"
+      ]
+    }
+  },
+  "leftovers": [
+    {
+      "python": "cook.pth",
+      "what": "starts the stealer with every Python program",
+      "sure": false,
+      "sha256": [
+        "7f191632e7320705d154b85204f1ae546b543acbd7e8861229b76f5042b92bdb"
+      ]
+    },
+    {
+      "python": "cook.py",
+      "what": "the stealer",
+      "sure": false,
+      "sha256": [
+        "9dd0a3926f96a37eb86cf1ee2310d9be93139cc4ebef3ef9e2efe9531390be25"
+      ]
+    },
+    {
+      "python": "sitecustomize.py",
+      "what": "fetches and runs new commands every hour",
+      "contains": "letters9813|/codepy",
+      "sure": true
+    },
+    {
+      "path": "$TMP/.pc_once_72129118c59f5636c0bb",
+      "what": "the mark it leaves after its first run",
+      "sure": true
+    }
+  ],
+  "first": [
+    "Delete cook.pth, cook.py and sitecustomize.py by hand first. They start with every Python program, and that includes pip."
+  ],
+  "sources": [
+    "https://github.com/BerriAI/litellm/issues/47826",
+    "https://osv.dev/vulnerability/MAL-2026-2144"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "axios-2026-03",
+  "title": "axios 1.14.1 and 0.30.4",
+  "date": "2026-03-31",
+  "effect": "steals",
+  "what": "For about three hours, installing axios also installed a remote control program on Mac, Windows and Linux. It then cleaned up after itself, so the package folder looks normal.",
+  "packages": {
+    "npm": {
+      "axios": [
+        "1.14.1",
+        "0.30.4"
+      ],
+      "plain-crypto-js": [
+        "*"
+      ]
+    }
+  },
+  "leftovers": [
+    {
+      "path": "/Library/Caches/com.apple.act.mond",
+      "what": "the remote control program",
+      "sure": true
+    },
+    {
+      "path": "%PROGRAMDATA%/wt.exe",
+      "what": "a renamed PowerShell that runs the remote control program",
+      "sure": true
+    },
+    {
+      "path": "$TMP/6202033.vbs",
+      "what": "part of the installer",
+      "sure": true
+    },
+    {
+      "path": "$TMP/6202033.ps1",
+      "what": "part of the installer",
+      "sure": true
+    },
+    {
+      "path": "$TMP/ld.py",
+      "what": "the remote control program",
+      "sure": false,
+      "sha256": [
+        "fcb81618bb15edfdedfb638b4c08a2af9cac9ecfa551af135a8402bf980375cf"
+      ]
+    }
+  ],
+  "sources": [
+    "https://unit42.paloaltonetworks.com/axios-supply-chain-attack/",
+    "https://github.com/axios/axios/issues/10604",
+    "https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan"
+  ]
+}

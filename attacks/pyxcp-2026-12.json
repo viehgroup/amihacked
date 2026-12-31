@@ -1,0 +1,52 @@
+{
+  "id": "pyxcp-2026-12",
+  "title": "pyxcp 0.31.1 and 0.31.2",
+  "date": "2026-12-09",
+  "effect": "steals",
+  "effect_on": {
+    "mac": "nothing"
+  },
+  "what": "Importing pyxcp started a hidden downloader that fetched a password and token stealer. It ran on Linux and Windows. The Mac version did nothing.",
+  "packages": {
+    "pypi": {
+      "pyxcp": [
+        "0.31.1",
+        "0.31.2"
+      ]
+    }
+  },
+  "leftovers": [
+    {
+      "path": "$TMP/pyxcp-tcg.bin",
+      "what": "the stealer",
+      "sure": true
+    },
+    {
+      "path": "$TMP/pyxcp-tcg.exe",
+      "what": "the stealer",
+      "sure": true
+    },
+    {
+      "path": "~/.local/bin/pip-http-cache",
+      "what": "a copy of the stealer that keeps running",
+      "sure": true
+    },
+    {
+      "path": "~/.config/systemd/user/pip-cache-upd.service",
+      "what": "starts the stealer every 6 hours",
+      "sure": true
+    },
+    {
+      "path": "~/.config/systemd/user/pip-cache-upd.timer",
+      "what": "starts the stealer every 6 hours",
+      "sure": true
+    }
+  ],
+  "first": [
+    "On Linux, stop its timer: systemctl --user disable --now pip-cache-upd.timer"
+  ],
+  "sources": [
+    "https://flatt.tech/research/posts/pyxcp-pypi-supply-chain-attack/",
+    "https://github.com/christoph2/pyxcp/issues/353"
+  ]
+}

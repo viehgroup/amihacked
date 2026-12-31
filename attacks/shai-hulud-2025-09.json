@@ -1,0 +1,25 @@
+{
+  "id": "shai-hulud-2025-09",
+  "title": "Shai-Hulud, the first npm worm",
+  "date": "2025-09-15",
+  "effect": "steals",
+  "what": "A worm in about 200 npm packages stole logins and used them to infect the owner's other packages.",
+  "records": {
+    "from": "2025-09-15",
+    "to": "2025-09-20",
+    "ecosystems": [
+      "npm"
+    ],
+    "text": "Shai-Hulud|shai-hulud|s1ngularity"
+  },
+  "leftovers": [
+    {
+      "project": ".github/workflows/shai-hulud-workflow.yml",
+      "what": "sends out the repo's secrets",
+      "sure": true
+    }
+  ],
+  "sources": [
+    "https://unit42.paloaltonetworks.com/npm-supply-chain-attack/"
+  ]
+}

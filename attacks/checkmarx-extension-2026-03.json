@@ -1,0 +1,27 @@
+{
+  "id": "checkmarx-extension-2026-03",
+  "title": "Checkmarx extensions on Open VSX",
+  "date": "2026-03-23",
+  "effect": "steals",
+  "what": "Two Checkmarx extensions served by Open VSX, the store used by Cursor, Windsurf and VSCodium, stole logins. The copies in Microsoft's store were not touched.",
+  "extensions": [
+    {
+      "id": "checkmarx.ast-results",
+      "versions": [
+        "2.53.0"
+      ],
+      "shop": "open-vsx"
+    },
+    {
+      "id": "checkmarx.cx-dev-assist",
+      "versions": [
+        "1.7.0"
+      ],
+      "shop": "open-vsx"
+    }
+  ],
+  "sources": [
+    "https://checkmarx.com/blog/checkmarx-security-update/",
+    "https://www.wiz.io/blog/teampcp-attack-kics-github-action"
+  ]
+}

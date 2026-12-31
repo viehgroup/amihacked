@@ -1,0 +1,49 @@
+{
+  "id": "litellm-2026-03",
+  "title": "litellm 1.82.7 and 1.82.8",
+  "date": "2026-03-24",
+  "effect": "steals",
+  "what": "It took SSH keys, cloud logins, .env files and database passwords, and left a program that waits for commands. Version 1.82.8 ran every time Python started.",
+  "packages": {
+    "pypi": {
+      "litellm": [
+        "1.82.7",
+        "1.82.8"
+      ]
+    }
+  },
+  "leftovers": [
+    {
+      "python": "litellm_init.pth",
+      "what": "starts the stealer with every Python program",
+      "sure": true
+    },
+    {
+      "path": "~/.config/sysmon/sysmon.py",
+      "what": "the program that waits for commands",
+      "sure": true
+    },
+    {
+      "path": "~/.config/systemd/user/sysmon.service",
+      "what": "keeps it running",
+      "sure": true
+    },
+    {
+      "path": "$TMP/pglog",
+      "what": "a program it downloaded",
+      "sure": false
+    },
+    {
+      "path": "$TMP/.pg_state",
+      "what": "its memory of past commands",
+      "sure": false
+    }
+  ],
+  "first": [
+    "On Linux, stop it: systemctl --user disable --now sysmon.service"
+  ],
+  "sources": [
+    "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/",
+    "https://stepsecurity.io/blog/litellm-credential-stealer-hidden-in-pypi-wheel"
+  ]
+}

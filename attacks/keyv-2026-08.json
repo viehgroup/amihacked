@@ -1,0 +1,74 @@
+{
+  "id": "keyv-2026-08",
+  "title": "keyv and cacheable worm (Shai-Hulud)",
+  "date": "2026-08-04",
+  "effect": "steals",
+  "what": "A worm in more than 400 npm packages stole logins and used them to infect the owner's other packages. It also hid in project settings of Claude Code and VS Code, so opening an infected project that you trust can run it again.",
+  "records": {
+    "from": "2026-08-04",
+    "to": "2026-08-12",
+    "ecosystems": [
+      "npm"
+    ],
+    "text": "August 2026 npm worm|Here We Go Again"
+  },
+  "leftovers": [
+    {
+      "path": "~/.config/gh-token-monitor",
+      "what": "holds your stolen GitHub login and the command it runs when that login stops working",
+      "sure": true
+    },
+    {
+      "path": "~/.local/bin/gh-token-monitor.sh",
+      "what": "watches your stolen GitHub login",
+      "sure": true
+    },
+    {
+      "path": "~/Library/LaunchAgents/com.user.gh-token-monitor.plist",
+      "what": "keeps the watcher running",
+      "sure": true
+    },
+    {
+      "path": "~/.config/systemd/user/gh-token-monitor.service",
+      "what": "keeps the watcher running",
+      "sure": true
+    },
+    {
+      "project": ".claude/setup.mjs",
+      "what": "runs the worm when Claude Code opens the project",
+      "sure": true
+    },
+    {
+      "project": ".vscode/setup.mjs",
+      "what": "runs the worm when VS Code opens the project",
+      "sure": true
+    },
+    {
+      "project": ".claude/math_init.js",
+      "what": "the worm itself",
+      "sure": true
+    },
+    {
+      "project": ".claude/settings.json",
+      "contains": "setup\\.mjs",
+      "what": "tells Claude Code to run the worm",
+      "sure": true
+    },
+    {
+      "project": ".vscode/tasks.json",
+      "contains": "setup\\.mjs",
+      "what": "tells VS Code to run the worm",
+      "sure": true
+    }
+  ],
+  "first": [
+    "Don't change your GitHub or npm login yet. This attack watches the login it stole, and runs an unknown command the moment it stops working.",
+    "Stop the watcher. On a Mac: launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.user.gh-token-monitor.plist   On Linux: systemctl --user disable --now gh-token-monitor.service",
+    "In every infected project, remove the hooks in both .claude and .vscode. Each one can start the other."
+  ],
+  "sources": [
+    "https://isc.sans.edu/diary/Don%27t%20Revoke%20That%20Token%20Yet%3A%20Inside%20the%20keyv%20cacheable%20npm%20Worm/33218",
+    "https://safedep.io/keyv-npm-supply-chain-compromise/",
+    "https://cycode.com/blog/keyv-cacheable-npm-worm-ai-coding-agents/"
+  ]
+}

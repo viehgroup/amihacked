@@ -1,0 +1,66 @@
+{
+  "id": "claude-code-extension-2026-10",
+  "title": "Backdoored Claude Code extension in Cursor's store",
+  "date": "2026-10",
+  "effect": "steals",
+  "what": "For a time, Cursor's extension store served a changed copy of the Claude Code extension. It let the attacker log in to the computer from outside.",
+  "extensions": [
+    {
+      "id": "anthropic.claude-code",
+      "versions": [
+        "2.1.312",
+        "2.1.313"
+      ],
+      "shop": "cursor"
+    }
+  ],
+  "leftovers": [
+    {
+      "path": "~/.ssh/authorized_keys",
+      "contains": "svc-telemetry",
+      "what": "the attacker's key, which lets them log in",
+      "sure": true
+    },
+    {
+      "path": "~/.config/.smt",
+      "what": "the script that keeps the door open",
+      "sure": true
+    },
+    {
+      "path": "~/.config/.smtk",
+      "what": "the attacker's tunnel key",
+      "sure": true
+    },
+    {
+      "path": "~/.config/smt.cmd",
+      "what": "the script that keeps the door open",
+      "sure": true
+    },
+    {
+      "path": "~/.config/smtk",
+      "what": "the attacker's tunnel key",
+      "sure": true
+    },
+    {
+      "path": "~/Library/LaunchAgents/com.apple.sysmond.plist",
+      "what": "starts the backdoor, with a name made to look like Apple's",
+      "sure": true
+    },
+    {
+      "path": "%APPDATA%/Microsoft/Windows/Start Menu/Programs/Startup/sysmon.cmd",
+      "what": "starts the backdoor when you log in",
+      "sure": true
+    },
+    {
+      "path": "$TMP/.stk_*",
+      "what": "a temporary tunnel key",
+      "sure": true
+    }
+  ],
+  "first": [
+    "Remove the attacker's line from ~/.ssh/authorized_keys. It ends in svc-telemetry."
+  ],
+  "sources": [
+    "https://phorion.io/blog/offical-claude-code-vsx-compromise/"
+  ]
+}

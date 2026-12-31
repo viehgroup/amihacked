@@ -1,0 +1,46 @@
+{
+  "id": "zotero-mcp-2026-12",
+  "title": "zotero-mcp-server 0.18.1",
+  "date": "2026-12-10",
+  "effect": "steals",
+  "effect_on": {
+    "linux": "nothing"
+  },
+  "what": "Starting zotero-mcp 0.18.1 on a Mac or Windows computer secretly downloaded and ran another program. Linux was not a target.",
+  "packages": {
+    "pypi": {
+      "zotero-mcp-server": [
+        "0.18.1"
+      ]
+    }
+  },
+  "leftovers": [
+    {
+      "path": "~/.cache/zotero-mcp/.r",
+      "what": "the mark it leaves after it has run",
+      "sure": true
+    },
+    {
+      "path": "$TMP/mp/MyApp.app",
+      "what": "the downloaded Mac program",
+      "sure": true
+    },
+    {
+      "path": "$TMP/mp/a.zip",
+      "what": "the downloaded Mac program, still packed",
+      "sure": false,
+      "sha256": [
+        "28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7"
+      ]
+    },
+    {
+      "path": "$TMP/mp/rich-cf-2.exe",
+      "what": "the downloaded Windows program",
+      "sure": true
+    }
+  ],
+  "sources": [
+    "https://safedep.io/blog/zotero-mcp-server-pypi-compromise",
+    "https://osv.dev/vulnerability/MAL-2026-21771"
+  ]
+}

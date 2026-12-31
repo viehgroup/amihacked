@@ -1,0 +1,18 @@
+{
+  "id": "chalk-debug-2025-09",
+  "title": "chalk, debug and others",
+  "date": "2025-09-08",
+  "effect": "website",
+  "what": "These versions changed crypto payments inside web pages. They did not steal from your computer. The risk is a website you built with them.",
+  "records": {
+    "from": "2025-09-08",
+    "to": "2025-09-09",
+    "ecosystems": [
+      "npm"
+    ],
+    "text": "npm-debug-and-chalk-packages-compromised|hackers-hijack-npm-packages-with-2-billion-weekly-downloads"
+  },
+  "sources": [
+    "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+  ]
+}

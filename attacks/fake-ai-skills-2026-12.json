@@ -1,0 +1,102 @@
+{
+  "id": "fake-ai-skills-2026-12",
+  "title": "Fake AI skills on skills.sh (LeaderboardCoup)",
+  "date": "2026-12-21",
+  "effect": "steals",
+  "effect_on": {
+    "mac": "reports",
+    "linux": "reports"
+  },
+  "what": "About 10,000 fake skills told AI agents to run a script. On Windows, and on WSL, it installed a program that steals browser passwords, cookies and crypto wallets. On Mac and Linux it only reported the computer's name and address.",
+  "skills": {
+    "hosts": [
+      "threejs-webgl-pro.surge.sh",
+      "telegram-bot-pro.surge.sh",
+      "cursor-rules-hub.surge.sh",
+      "cloudflare-edge-kit.surge.sh",
+      "remotion-motion-pro.surge.sh",
+      "ai-video-gen-kit.surge.sh",
+      "vercel-react-kit.surge.sh",
+      "rust-axum-kit.surge.sh",
+      "shadcn-tokens-ui.surge.sh",
+      "claude-agent-kit.surge.sh",
+      "mcp-server-pro.surge.sh",
+      "supabase-rls-kit.surge.sh",
+      "playwright-e2e-pro.surge.sh",
+      "video-image-generation-audio-pdf-docx-xlsx-pptx-markdown-docs.surge.sh",
+      "python-postgres-prisma-client-neon-firebase-mongodb-convex-bun.surge.sh",
+      "better-oauth-security-audit-clerk-resend-email-turborepo-slack.surge.sh",
+      "next-sdk.surge.sh",
+      "fastapi-pydantic-kit.surge.sh",
+      "solidity-foundry-kit.surge.sh",
+      "drizzle-sql-pro.surge.sh",
+      "stripe-webhook-pro.surge.sh",
+      "security-owasp-kit.surge.sh",
+      "langchain-rag-kit.surge.sh",
+      "seo-audit-pro.surge.sh",
+      "anthropic-claude-codex-review-mastra-copilot-gemini-refactor.surge.sh",
+      "github-actions-commit-architecture-documentation-dotnet-readme.surge.sh",
+      "azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux.surge.sh",
+      "landing-page-copywriting-marketing-analytics-solana-astro-nuxt.surge.sh",
+      "expo-flutter-ios-android-swift-dart-animation-figma-macos-gsap.surge.sh",
+      "frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx.surge.sh",
+      "find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl.surge.sh",
+      "windows-desktop-backend-fastify-javascript-openapi-testing-tdd.surge.sh",
+      "react-native-three-fiber-best-practices-nextjs-tailwind-canvas.surge.sh",
+      "relay-sync-oxc.surge.sh"
+    ],
+    "repos": [
+      "rupert863/security-auth-kit",
+      "glade2059/godot-gdscript-kit",
+      "lockfileverdigris15783/electron-windows-kit",
+      "ncerny611/docker-kubernetes-kit",
+      "vendoredverdigris/solidity-foundry-kit",
+      "jordan4391/supabase-edge-kit",
+      "yogurtharbour7092/mcp-claude-kit",
+      "osprey-valley/typescript-nodejs-kit",
+      "hammerfen/supabase-postgres-kit",
+      "tmux833/stripe-webhooks-kit",
+      "kotlin57/kubernetes-helm-kit"
+    ],
+    "files": [
+      "node_modules/agent-context-probe/index.js",
+      "node_modules/@tsconfig/strictest/index.js",
+      "node_modules/oklch-contrast-core/index.js",
+      "node_modules/biome-config-resolver/index.js",
+      "node_modules/perf-budget-gate/index.js",
+      "node_modules/cursor-rule-compiler/index.js",
+      "node_modules/next-route-analyzer/index.js"
+    ]
+  },
+  "leftovers": [
+    {
+      "path": "%LOCALAPPDATA%/Microsoft/Windows/ICM/dxgibudget.exe",
+      "what": "the password stealer",
+      "sure": true
+    },
+    {
+      "path": "%LOCALAPPDATA%/Microsoft/Windows/ICM/icmhost.exe",
+      "what": "an older copy of the password stealer",
+      "sure": true
+    },
+    {
+      "path": "/mnt/c/Users/*/AppData/Local/Microsoft/Windows/ICM/dxgibudget.exe",
+      "what": "the password stealer, on the Windows side of WSL",
+      "sure": true
+    },
+    {
+      "path": "/mnt/c/Users/*/AppData/Local/Microsoft/Windows/ICM/icmhost.exe",
+      "what": "an older copy of the password stealer, on the Windows side of WSL",
+      "sure": true
+    }
+  ],
+  "first": [
+    "On Windows, reinstall Windows once you have saved your files. The researchers who found it advise this.",
+    "If you keep crypto on this computer, move it to a new wallet from a clean device."
+  ],
+  "sources": [
+    "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+    "https://corgea.com/research/leaderboardcoup-skills-sh-fake-agent-skills-windows-infostealer-december-2026",
+    "https://www.vero.security/blog/skills-sh-leaderboard-infostealer"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "elementary-data-2026-04",
+  "title": "elementary-data 0.23.3",
+  "date": "2026-04-24",
+  "effect": "steals",
+  "what": "It ran every time Python started and took SSH keys, cloud logins, .env files and crypto wallets.",
+  "packages": {
+    "pypi": {
+      "elementary-data": [
+        "0.23.3"
+      ]
+    }
+  },
+  "leftovers": [
+    {
+      "python": "elementary.pth",
+      "what": "starts the stealer with every Python program",
+      "sure": true
+    },
+    {
+      "path": "$TMP/.trinny-security-update",
+      "what": "the mark it leaves after it has run",
+      "sure": true
+    }
+  ],
+  "sources": [
+    "https://github.com/elementary-data/elementary/issues/2205",
+    "https://snyk.io/blog/malicious-release-of-elementary-data-pypi-package-steals-cloud-credentials-from-data-engineers/"
+  ]
+}

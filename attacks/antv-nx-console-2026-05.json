@@ -1,0 +1,54 @@
+{
+  "id": "antv-nx-console-2026-05",
+  "title": "Nx Console extension and AntV packages (kitty-monitor)",
+  "date": "2026-05-18",
+  "effect": "steals",
+  "what": "The Nx Console extension for VS Code and more than 300 npm packages, many of them from AntV, stole logins. They left a program that checks GitHub for new commands every hour.",
+  "records": {
+    "from": "2026-05-18",
+    "to": "2026-05-22",
+    "ecosystems": [
+      "npm"
+    ],
+    "text": "kitty-monitor|Mini Shai-Hulud"
+  },
+  "extensions": [
+    {
+      "id": "nrwl.angular-console",
+      "versions": [
+        "18.95.0"
+      ],
+      "shop": "any"
+    }
+  ],
+  "leftovers": [
+    {
+      "path": "~/.local/share/kitty/cat.py",
+      "what": "the program that waits for commands",
+      "sure": true
+    },
+    {
+      "path": "~/Library/LaunchAgents/com.user.kitty-monitor.plist",
+      "what": "keeps it running",
+      "sure": true
+    },
+    {
+      "path": "~/.config/systemd/user/kitty-monitor.service",
+      "what": "keeps it running",
+      "sure": false
+    },
+    {
+      "path": "/var/tmp/.gh_update_state",
+      "what": "its memory of past commands",
+      "sure": true
+    }
+  ],
+  "first": [
+    "On a Mac, stop it: launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.user.kitty-monitor.plist"
+  ],
+  "sources": [
+    "https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised",
+    "https://nx.dev/blog/nx-console-v18-95-0-postmortem",
+    "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+  ]
+}

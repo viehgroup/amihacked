@@ -1,0 +1,40 @@
+{
+  "id": "nx-2025-08",
+  "title": "Nx (s1ngularity)",
+  "date": "2025-08-26",
+  "effect": "steals",
+  "what": "Installing nx searched the computer for logins and crypto wallets and published them in a new repo on your own GitHub account.",
+  "records": {
+    "from": "2025-08-26",
+    "to": "2025-08-29",
+    "ecosystems": [
+      "npm"
+    ],
+    "text": "s1ngularity"
+  },
+  "leftovers": [
+    {
+      "path": "~/.bashrc",
+      "contains": "sudo shutdown -h 0",
+      "what": "a line that shuts the computer down when you open a terminal",
+      "sure": true
+    },
+    {
+      "path": "~/.zshrc",
+      "contains": "sudo shutdown -h 0",
+      "what": "a line that shuts the computer down when you open a terminal",
+      "sure": true
+    },
+    {
+      "path": "$TMP/inventory.txt",
+      "what": "a list of the files it read",
+      "sure": false
+    }
+  ],
+  "first": [
+    "On GitHub, look for a repo with s1ngularity-repository in its name. Save a copy, then delete it."
+  ],
+  "sources": [
+    "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "mastra-2026-06",
+  "title": "Mastra AI framework (easy-day-js)",
+  "date": "2026-06-17",
+  "effect": "steals",
+  "what": "More than 140 Mastra packages were republished with a hidden extra package. Installing any of them put a remote control program on the computer.",
+  "packages": {
+    "npm": {
+      "easy-day-js": [
+        "1.11.22"
+      ]
+    }
+  },
+  "records": {
+    "from": "2026-06-17",
+    "to": "2026-06-18",
+    "ecosystems": [
+      "npm"
+    ],
+    "names": "^(?:@mastra/|mastra$|create-mastra$|easy-day-js$)"
+  },
+  "leftovers": [
+    {
+      "path": "~/Library/LaunchAgents/com.nvm.protocal.plist",
+      "what": "keeps the remote control program running",
+      "sure": true
+    },
+    {
+      "path": "~/Library/NodePackages/protocal.cjs",
+      "what": "the remote control program",
+      "sure": true
+    },
+    {
+      "path": "~/.config/systemd/user/nvmconf.service",
+      "what": "keeps the remote control program running",
+      "sure": true
+    },
+    {
+      "path": "~/.config/systemd/nvmconf/protocal.cjs",
+      "what": "the remote control program",
+      "sure": true
+    },
+    {
+      "path": "~/.config/NodePackages",
+      "what": "where the remote control program keeps its files",
+      "sure": true
+    },
+    {
+      "path": "%PROGRAMDATA%/NodePackages",
+      "what": "where the remote control program keeps its files",
+      "sure": true
+    },
+    {
+      "path": "$TMP/.pkg_history",
+      "what": "a mark left by the installer",
+      "sure": true
+    },
+    {
+      "path": "$TMP/.pkg_logs",
+      "what": "a mark left by the installer",
+      "sure": true
+    }
+  ],
+  "first": [
+    "Remove the remote control program before you change any login, or it can read the new ones."
+  ],
+  "sources": [
+    "https://www.mend.io/blog/mastra-npm-scope-takeover-easy-day-js/",
+    "https://safedep.io/mastra-npm-scope-takeover-supply-chain-attack/",
+    "https://www.microsoft.com/en-us/security/blog/2026/06/17/postinstall-payload-inside-mastra-npm-supply-chain-compromise/"
+  ]
+}

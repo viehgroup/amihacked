@@ -1,0 +1,18 @@
+{
+  "id": "pymilvus-2026-12",
+  "title": "pymilvus 3.0.6",
+  "date": "2026-12-22",
+  "effect": "steals",
+  "what": "Version 3.0.6 of the Milvus database library read passwords, tokens and shell history as soon as Python imported it. A bug probably stopped it from sending them, but nobody can promise that.",
+  "packages": {
+    "pypi": {
+      "pymilvus": [
+        "3.0.6"
+      ]
+    }
+  },
+  "sources": [
+    "https://safedep.io/blog/pymilvus-pypi-compromise",
+    "https://osv.dev/vulnerability/MAL-2026-22228"
+  ]
+}

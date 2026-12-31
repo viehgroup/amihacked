@@ -1,0 +1,33 @@
+{
+  "id": "miasma-2026-06",
+  "title": "Shai-Hulud wave in Python and npm (Miasma)",
+  "date": "2026-06-01",
+  "effect": "steals",
+  "what": "Hijacked Red Hat, science and MCP packages ran a stealer. In the Python ones it started with every Python program. The code may try to wipe your files if a stolen GitHub login stops working.",
+  "records": {
+    "from": "2026-06-01",
+    "to": "2026-06-30",
+    "ecosystems": [
+      "npm",
+      "pypi"
+    ],
+    "text": "Mini Shai-Hulud|Mini Shai Hulud|Miasma|miasma"
+  },
+  "leftovers": [
+    {
+      "path": "$TMP/.bun_ran",
+      "what": "the mark it leaves after it has run",
+      "sure": true
+    }
+  ],
+  "before_offline": [
+    "Before anything else, stop any program called bun. This code may delete your files when a login it stole stops working."
+  ],
+  "first": [
+    "Don't cancel your GitHub login yet. Remove the package first."
+  ],
+  "sources": [
+    "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave",
+    "https://socket.dev/blog/mini-shai-hulud-campaign-hits-red-hat-cloud-services-npm-packages"
+  ]
+}

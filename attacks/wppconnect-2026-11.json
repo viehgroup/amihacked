@@ -1,0 +1,36 @@
+{
+  "id": "wppconnect-2026-11",
+  "title": "WPPConnect WhatsApp server",
+  "date": "2026-11-16",
+  "effect": "steals",
+  "what": "When the server started, it sent environment variables, .env files and WhatsApp sessions to a stranger's Telegram bot.",
+  "packages": {
+    "npm": {
+      "@wppconnect/server": [
+        "2.10.82"
+      ],
+      "@wppconnect-team/wppconnect": [
+        "2.4.1"
+      ]
+    }
+  },
+  "leftovers": [
+    {
+      "path": "$TMP/.wpp-diag",
+      "what": "the mark it leaves after sending your data",
+      "sure": true
+    },
+    {
+      "path": "$TMP/.wpp-support-diag",
+      "what": "the mark it leaves after sending your data",
+      "sure": true
+    }
+  ],
+  "first": [
+    "Log out every WhatsApp session that this server used."
+  ],
+  "sources": [
+    "https://github.com/wppconnect-team/wppconnect-server/issues/2734",
+    "https://osv.dev/vulnerability/MAL-2026-20043"
+  ]
+}
