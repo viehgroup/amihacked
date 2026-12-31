@@ -5,6 +5,7 @@ version is bad. amihacked has to find it from what each package manager remember
 
     python tests/live.py                    # uses whichever tools are installed
     python tests/live.py --need npm,pip     # fail if one of these is missing
+    python tests/live.py --here             # check this whole computer, which has to be a clean one
 """
 
 import argparse
@@ -170,10 +171,10 @@ def with_cargo(lab):
 
 
 def with_gem(lab):
+    """An update keeps the old gem next to the new one. An uninstall wipes it, download included."""
     name, old, new = BAD["rubygems"]
     for version in (old, new):
         lab.run(lab.top, "gem", "install", "--user-install", "--no-document", "-q", name, "-v", version)
-    lab.run(lab.top, "gem", "uninstall", "--user-install", "-x", name, "-v", old)
 
 
 def with_go(lab):
@@ -195,11 +196,24 @@ def inside(path: str, top: str) -> bool:
     return os.path.realpath(path).startswith(os.path.realpath(top) + os.sep)
 
 
+def here() -> int:
+    """The test machines have a lot of software and nothing bad: the check has to finish and stay quiet."""
+    run = [sys.executable, "-m", "amihacked"]
+    subprocess.run(run, cwd=ROOT, timeout=900)
+    r = subprocess.run(run + ["--json"], cwd=ROOT, capture_output=True, text=True, timeout=900, encoding="utf-8")
+    answer = json.loads(r.stdout)
+    print(json.dumps({k: answer[k] for k in ("answer", "complete", "checked", "not_checked", "notes") if k in answer}, indent=1))
+    return 0 if answer["answer"] == "no" and answer["complete"] else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--here", action="store_true", help="check this whole computer")
     ap.add_argument("--need", default="", help="tools that must be tested, separated by commas")
     ap.add_argument("--only", default="", help="test only these")
     args = ap.parse_args()
+    if args.here:
+        return here()
     need = {x for x in args.need.split(",") if x}
     only = {x for x in args.only.split(",") if x}
     failed = 0

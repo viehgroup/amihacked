@@ -347,7 +347,7 @@ def go(pc: Computer, m: Machine) -> None:
 
 def find_git(pc: Computer) -> Optional[str]:
     """git from PATH only, never from the current folder: a stranger's project could hold a fake one."""
-    names = ["git.exe"] if pc.system == "windows" else ["git"]
+    names = ["git.exe"] if os.name == "nt" else ["git"]
     here = os.path.realpath(os.getcwd())
     for folder in (pc.env.get("PATH") or os.defpath).split(os.pathsep):
         folder = folder.strip('"')

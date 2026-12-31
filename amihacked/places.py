@@ -87,7 +87,7 @@ class Computer:
     def on_path(self, name: str) -> str:
         """Where a program lives, without running it."""
         for folder in (self.env.get("PATH") or "").split(os.pathsep):
-            p = os.path.join(folder, name + (".exe" if self.system == "windows" else ""))
+            p = os.path.join(folder, name + (".exe" if os.name == "nt" else ""))
             if folder and os.path.isabs(folder) and os.path.isfile(p):
                 return os.path.realpath(p)
         return ""

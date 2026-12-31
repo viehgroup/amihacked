@@ -291,6 +291,21 @@ class Windows(Case):
         self.assertEqual(self.check().cases[0].attack["id"], "telnyx-2026-03")
 
 
+    @unittest.skipUnless(os.name == "nt", "only Windows has junctions")
+    def test_junctions(self):
+        import _winapi
+        c = self.c
+        # Every Windows home folder has old ones like this. AppData holds programs, not projects.
+        c.write("AppData/Roaming/app/package-lock.json", c.package_lock({"axios": "1.14.1"}))
+        _winapi.CreateJunction(c.at("AppData", "Roaming"), c.at("Application Data"))
+        self.assertEqual(self.check().answer, "no")
+        # One that leads to another place is where somebody keeps their projects.
+        elsewhere = os.path.join(self.top, "disk", "code")
+        c.write(os.path.join(elsewhere, "shop", "package-lock.json"), c.package_lock({"axios": "1.14.1"}))
+        _winapi.CreateJunction(elsewhere, c.at("code"))
+        self.assertEqual(self.check().answer, "maybe")
+
+
 class ExtensionsAndSkills(Case):
     def test_only_the_store_that_was_hit(self):
         self.c.extension("anthropic.claude-code", "2.1.312", ".vscode")
@@ -348,6 +363,15 @@ class StoredLogins(Case):
         for text in (self.text(), report.as_json(self.c.pc, r, self.lists), report.logins_screen(self.c.pc, found)):
             self.assertNotIn("SECRET", text)
             self.assertIn("AWS", text)
+
+    def test_one_and_many(self):
+        self.c.write(".ssh/id_ed25519")
+        self.check()
+        self.assertIn("One kind of login is stored here.", self.words())
+        self.assertIn("could read one kind of login.", report.logins_screen(self.c.pc, logins.stored(self.c.pc)))
+        self.c.write(".aws/credentials")
+        self.check()
+        self.assertIn("2 kinds of login are stored here.", self.words())
 
     def test_website_attack_does_not_ask_for_new_logins(self):
         self.c.write(".aws/credentials", "x")

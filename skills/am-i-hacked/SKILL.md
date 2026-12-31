@@ -17,7 +17,7 @@ computer anywhere.
 Tell the person what you are about to run, then run one of these:
 
 ```bash
-npx --yes github:viehgroup/amihacked --json
+npx --yes --allow-git=root github:viehgroup/amihacked --json
 ```
 
 ```bash

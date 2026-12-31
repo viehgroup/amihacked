@@ -52,6 +52,14 @@ class Machine:
         return True
 
 
+def is_link(e: os.DirEntry) -> bool:
+    """A link, or a junction, which is how Windows links folders. Every Windows home folder has a dozen
+    old ones, such as 'Application Data', that nobody can open."""
+    if e.is_symlink():
+        return True
+    return os.name == "nt" and getattr(e.stat(follow_symlinks=False), "st_reparse_tag", 0) == 0xA0000003
+
+
 def walk(pc: Computer, m: Machine, roots: List[str], tell: Callable[[str], None] = lambda s: None,
          whole_home: bool = False) -> None:
     """Find projects without opening more than the few files that matter."""
@@ -69,7 +77,9 @@ def walk(pc: Computer, m: Machine, roots: List[str], tell: Callable[[str], None]
                 drives[r] = os.stat(r).st_dev
             except OSError:
                 pass
-    home_drive = drives.get(pc.home) if whole_home else None
+    # Windows gives every disk its own letter, and Python doesn't say there which disk a folder is on.
+    home_drive = drives.get(pc.home) if whole_home and os.name != "nt" else None
+    in_real_home = os.path.realpath(pc.home).lower() + os.sep
     linked: List[str] = []
     last = time.monotonic()
     while stack:
@@ -93,10 +103,12 @@ def walk(pc: Computer, m: Machine, roots: List[str], tell: Callable[[str], None]
         for e in entries:
             name = e.name
             try:
-                if e.is_symlink():
+                if is_link(e):
                     # A shortcut in the home folder, such as ~/code -> /data/code, is a place people work.
                     if in_home and e.is_dir() and name not in SKIP | SKIP_IN_HOME:
                         target = os.path.realpath(e.path)
+                        if not e.is_symlink() and target.lower().startswith(in_real_home):
+                            continue  # one of those old junctions. The real folder has its own turn.
                         stack.append(target)
                         linked.append(target + os.sep)
                     continue
@@ -129,7 +141,7 @@ def walk(pc: Computer, m: Machine, roots: List[str], tell: Callable[[str], None]
                     m.projects.add(folder)
                 if name == ".yarn":
                     _yarn_project_cache(m, os.path.join(e.path, "cache"))
-                if home_drive is not None and pc.system != "windows" and not e.path.startswith(tuple(linked)):
+                if home_drive is not None and not e.path.startswith(tuple(linked)):
                     try:
                         if e.stat(follow_symlinks=False).st_dev != home_drive:
                             m.other_disks.append(e.path)
@@ -215,7 +227,7 @@ def _package_folders(m: Machine, folder: str, depth: int) -> None:
         return
     for e in entries:
         try:
-            if e.is_symlink() or not e.is_dir(follow_symlinks=False):
+            if is_link(e) or not e.is_dir(follow_symlinks=False):
                 continue
         except OSError:
             continue

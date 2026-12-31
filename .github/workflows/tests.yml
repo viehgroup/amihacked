@@ -34,8 +34,8 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-24.04, need: "npm,pnpm,yarn,bun,pip,uv,cargo,gem,go" }
-          - { os: macos-latest, need: "npm,pnpm,yarn,bun,pip,uv" }
-          - { os: windows-latest, need: "npm,pnpm,yarn,bun,pip,uv" }
+          - { os: macos-latest, need: "npm,pnpm,yarn,bun,pip,uv,cargo,gem" }
+          - { os: windows-latest, need: "npm,pnpm,yarn,bun,pip,uv,cargo,gem,go" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -45,6 +45,18 @@ jobs:
       - run: npm install -g pnpm@10 yarn@1 bun@1
       - run: python -m pip install -q uv
       - run: python tests/live.py --need ${{ matrix.need }}
+      # A real computer full of software, with nothing bad on it: no false alarm, and nothing left unchecked.
+      - if: ${{ !cancelled() }}
+        run: python tests/live.py --here
+      # The commands from the README, straight from GitHub. npm 12 is stricter than the ones before it.
+      - if: ${{ !cancelled() }}
+        run: npx --yes --allow-git=root github:viehgroup/amihacked --version
+      - if: ${{ !cancelled() }}
+        run: npm install -g npm@12
+      - if: ${{ !cancelled() }}
+        run: npx --yes --allow-git=root github:viehgroup/amihacked lookup left-pad
+      - if: ${{ !cancelled() }}
+        run: uvx --from git+https://github.com/viehgroup/amihacked amihacked --version
 
   # The GitHub Action has to stop a repo that asks for a bad version, and pass a clean one.
   action:
