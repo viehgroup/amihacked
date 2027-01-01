@@ -3301,7 +3301,7 @@
 @cygnus-dao/core	*	MAL-2026-19982	2026-11-16
 @cygnus-finance/sdk	*	MAL-2026-19983	2026-11-16
 @cygnusfi/sdk	*	MAL-2026-19984	2026-11-16
-@cynb666/taffy-ver	1.0.10 1.0.20 1.0.8 1.0.9	MAL-2026-22214	2026-12-22
+@cynb666/taffy-ver	1.0.10 1.0.11 1.0.20 1.0.8 1.0.9	MAL-2026-22214	2026-12-22
 @d0ug_dc_1/fulfillment-cuprum-auth-widget	0.0.1	MAL-2026-21177	2026-12-04
 @dadaai/common	*	MAL-2026-21659	2026-12-08
 @daffaadev/baileys	1.0.1	MAL-2026-18813	2026-10-27
@@ -6201,6 +6201,7 @@
 @keirabail/why	1.0.1	MAL-2026-22075	2026-12-21
 @kelvdra/baileys	* 1.0.5-rc.3 1.0.6 1.0.6-rc.1 1.0.6-rc.2 1.0.6-rc.3 1.0.6-rc.4 1.0.6-rc.5 1.0.6-rc.6	MAL-2026-17362	2026-10-01
 @kennylindahl/malicious-npm-package	*	MAL-2023-1043	2023-08-02
+@kestiro/cli-linux-arm64	0.1.1	MAL-2027-4	2027-01-01
 @kevin-b2t/baileys	1.0.4	MAL-2026-18855	2026-10-27
 @keybank/fetlife-assets	*	MAL-2022-376	2022-06-20
 @keydev/pino-pretty-logger	1.1.0	MAL-2026-7080	2026-07-07
@@ -9599,7 +9600,7 @@
 @roosterbank/shared-utils	*	MAL-2025-9269	2025-08-14
 @rootenterprise/rootrename	1.0.4 1.0.9	MAL-2026-21757	2026-12-10
 @rootenterprise/rootrework	1.0.1	MAL-2026-21758	2026-12-10
-@rosyn/whats	0.1.10	MAL-2026-22481	2026-12-29
+@rosyn/whats	0.1.10 0.1.12	MAL-2026-22481	2026-12-29
 @rothaus/falcologgerinternalstate	*	MAL-2026-1303	2026-03-10
 @row-components/pricing-embedded-sui	* 0.0.1-security 77.7.7 78.0.0	MAL-2026-526	2026-01-27
 @roxylabss/baileys	* 2.0.12	MAL-2026-21613	2026-12-30
@@ -26236,6 +26237,7 @@ chatgpt-pro-activator	* 1.0.0 1.0.1 1.0.2 1.0.3	MAL-2026-18057	2026-10-19
 chatgpt-pro-setup-tool	* 1.0.0 1.0.1 1.0.2	MAL-2026-18058	2026-10-19
 chatgroup	*	MAL-2025-16862	2025-08-14
 chatham	*	MAL-2025-16863	2025-08-14
+chatly-sdk	3.1.0	MAL-2027-5	2027-01-01
 chatruby	*	MAL-2025-16864	2025-08-14
 chatscala	*	MAL-2025-16865	2025-08-14
 chatvader	*	MAL-2025-16866	2025-08-14
@@ -69387,6 +69389,7 @@ ssr-catalogue-sfcc	99.99.4	MAL-2026-2391	2026-03-24
 ssr-data-router	*	MAL-2025-1627	2025-02-28
 ssr-dom-shim	213.21.24	MAL-2024-9867	2024-10-16
 ssr-frontend	* 1.0.0	MAL-2025-33885	2025-08-14
+ssrce-pkgpub-probe-cec9d9	1.1.15	MAL-2027-1	2027-01-01
 sss2h	* 0.0.6	MAL-2024-11106	2024-11-27
 sssssssignalr-temp-client	*	MAL-2023-805	2023-07-17
 ssucss	*	MAL-2025-33886	2025-08-14
@@ -79183,6 +79186,7 @@ vite-next-logger	*	MAL-2025-47836	2025-09-29
 vite-next-loggers	*	MAL-2025-48269	2025-10-09
 vite-parse	*	MAL-2025-38510	2025-08-14
 vite-paypal	* 1.0.0 1.2.3 10.9.9 9.9.9	MAL-2025-717	2025-01-31
+vite-plugin-asset-stamp	1.0.0 1.0.1	MAL-2027-2	2027-01-01
 vite-plugin-bar-plus	* 1.0.47	MAL-2026-20289	2026-11-20
 vite-plugin-bug-tracker	1.0.0 1.1.0	MAL-2026-14479	2026-08-25
 vite-plugin-chunk	* 2.0.5	MAL-2025-47837	2025-09-29
