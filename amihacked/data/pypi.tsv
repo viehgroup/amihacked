@@ -1498,6 +1498,7 @@ cryptographylibs	1.0.0 2.0.0	MAL-2024-5003	2024-06-25
 cryptographymethods	0.0.0.1	MAL-2025-2951	2025-03-28
 cryptolibs	1.0.0 1.2.0	MAL-2024-5004	2024-06-25
 cryptolock	1.0.0 1.0.1	MAL-2026-5089	2026-05-30
+cryptonia	0.0.1	MAL-2027-8	2027-01-01
 cryptoo	2.8.2	MAL-2025-6489	2025-07-09
 cryptoocmpare	*	MAL-2023-1740	2023-02-09
 cryptoocompare	*	MAL-2023-1741	2023-02-09
@@ -11879,6 +11880,7 @@ vocabbench	0.1.0	MAL-2026-18173	2026-10-22
 vocabblend	0.1.0	MAL-2026-18174	2026-10-22
 voicekit	0.1.0	MAL-2026-18175	2026-10-22
 voicemetterr	1.0.0 1.0.1 1.0.2 1.0.3 1.0.4 1.0.5	MAL-2025-191921	2025-11-21
+voidx-helper	1.0.0	MAL-2027-9	2027-01-01
 voipms-service	0.1	MAL-2025-191922	2025-03-09
 voltswannts	0.1.0	MAL-2026-17920	2026-10-17
 voto3	0.1 0.2 0.2.0 0.3 0.3.0 0.7.0 0.9.0	MAL-2024-11746	2024-07-26

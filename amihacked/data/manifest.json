@@ -1,29 +1,29 @@
 {
- "built": "2027-01-01T08:24:19Z",
+ "built": "2027-01-01T20:53:12Z",
  "counts": {
   "attacks": 27,
   "crates": 33,
   "extensions": 2703,
   "go": 26,
   "leftovers": 47,
-  "npm": 85487,
+  "npm": 85491,
   "nuget": 786,
   "packagist": 1,
-  "pypi": 12332,
+  "pypi": 12334,
   "rubygems": 4384
  },
  "left_out_spam": 140728,
- "packages_commit": "6dd637ccd20e5c425b189bf30d038ff2fc3e6ee8",
+ "packages_commit": "f12accdfa4ea11583a561b41ffa0cb97d4eb7ec4",
  "sha256": {
   "attacks.json": "37edbfdebb2e314c947da498bd642f44abd9efced909fb0994648d844a9b66c8",
   "crates.tsv": "075682f66b7a1ea34b2095e369c76ce5bf4a4a351fd87b610e004feafe2e2ebb",
   "extensions.tsv": "f1facd3d5744bc7a058413b29ae28c70f6a4d8c7fbd2c47f45283e1987e07b8c",
   "go.tsv": "f6324395e7ad0b20344a9058178764f474e9085b01fe1917ab8be2fac00c79c9",
   "leftovers.tsv": "dead445d690aabe32ed9f98ca25cbe8d4aeb70f75355e31c00f21d88043c8a59",
-  "npm.tsv": "5c1a83289d377309f93a9df7094d8f2e57d07ed34f7cdca0fae54ddfa1ee3f2b",
+  "npm.tsv": "9da16872ce2b5d4f2aa66883f59ec444ef5fb608e7e43005b88d087e51fb5cf0",
   "nuget.tsv": "935863c33d06fd008945997c5fa0e8377ae93bd4db4a9df4f8d78f6e7d44dd4d",
   "packagist.tsv": "01d012d3b5f3c96d0aabda14adeadadbd2a3dbe35706a7e00854aea93911ad49",
-  "pypi.tsv": "ea4f7851bd67026b5350ca051800869d4a27baf94c9658a1d099fb547b6cd2a2",
+  "pypi.tsv": "06818819929fbe83da59f1a645b5b304db325e28d853a1e98be74e8fb288415a",
   "rubygems.tsv": "292f6b5c2d1fbc1ef2687e87472544558be93f660cb606d5854a3d18e3e3f98f"
  }
 }
