@@ -3415,6 +3415,7 @@
 @devtea2026/reiciendis-et-accusantium-maxime	*	MAL-2025-42403	2025-09-05
 @devtea2027/est-laborum-eligendi-ipsum	*	MAL-2025-42404	2025-09-05
 @devtea2027/qui-error-soluta-iusto	*	MAL-2025-42405	2025-09-05
+@devtools-hub/fmt-lite	1.4.0	MAL-2027-13	2027-01-02
 @devx-commerce/plugin-discounts	2.0.0-beta.1	MAL-2025-191451	2025-11-24
 @dexwilt/mf-node	* 2.7.46	MAL-2026-22007	2026-12-17
 @dexwilt/node-fetch	* 2.7.3	MAL-2026-11203	2026-06-22
@@ -19081,6 +19082,7 @@ amazon-model	999.9.9	MAL-2025-383	2025-01-24
 amazon-oauth	999.9.9	MAL-2025-384	2025-01-24
 amazon-oss-attribution-builder	*	MAL-2022-956	2022-06-20
 amazon-payment	999.9.9	MAL-2025-385	2025-01-24
+amazon-payment-services	0.0.2	MAL-2027-12	2027-01-02
 amazon-q-developer-streaming-client	99.9.11 99.9.13 99.9.15	MAL-2026-3016	2026-04-23
 amazon-q-vscode	>=10.0.1	MAL-2025-41938	2025-08-28
 amazon-s3-data-replication-hub-plugin	*	MAL-2022-957	2022-06-20
@@ -33687,7 +33689,7 @@ dsh-blue-team-mode	3.0.0-beta.17 3.0.0-beta.18 3.0.0-beta.19 3.0.0-beta.20 3.0.0
 dsh-codex-style-computer-use	2.2.6	MAL-2026-22519	2026-12-30
 dsh-completion-traffic-light	1.0.5	MAL-2026-21733	2026-12-09
 dsh-locator	0.21.1	MAL-2026-20626	2026-11-26
-dsh-meeting-plugin	0.9.0	MAL-2026-22231	2026-12-22
+dsh-meeting-plugin	0.8.0 0.9.0	MAL-2026-22231	2026-12-22
 dsh-mobile-frpc-win32-arm64	0.72.0	MAL-2026-22187	2026-12-21
 dsh-moss-console	3.3.0	MAL-2026-18522	2026-11-03
 dsh-moss-wallpaper	3.4.0	MAL-2026-18523	2026-11-03
@@ -38935,6 +38937,7 @@ fmbscnszjpxgusz	*	MAL-2022-3087	2022-06-20
 fmpcloud-adapter	*	MAL-2022-3088	2022-06-20
 fmt-date-lite	1.0.0	MAL-2026-10115	2026-07-05
 fmt-helpers-794b	* 1.0.0	MAL-2026-6092	2026-06-18
+fmt-lite	1.4.0	MAL-2027-14	2027-01-02
 fmt-util-k7x2	1.0.0 1.0.1	MAL-2026-13950	2026-08-13
 fn-util	*	MAL-2025-20727	2025-08-14
 fnatural	*	MAL-2025-20728	2025-08-14
@@ -50878,7 +50881,7 @@ maybemaliciouspackage	*	MAL-2025-26033	2025-08-14
 mayfly-risk	10.13.0	MAL-2025-41306	2025-08-23
 mayhem-wma	*	MAL-2025-191464	2025-11-25
 mayowish	*	MAL-2025-26034	2025-08-14
-mayx-blog	0.0.0-g0938411 0.0.0-gc020e39 1.0.0	MAL-2026-20296	2026-11-20
+mayx-blog	0.0.0-g0938411 0.0.0-gab12cbe 0.0.0-gc020e39 1.0.0	MAL-2026-20296	2026-11-20
 mazayaweb	*	MAL-2025-26035	2025-08-14
 mazemap	* 99.9.1	MAL-2026-5448	2026-06-09
 mazerpg	*	MAL-2025-26036	2025-08-14
